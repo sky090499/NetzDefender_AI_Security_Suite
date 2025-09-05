@@ -1,0 +1,27 @@
+2025-08-24 10:10:02,221 - train_behavioral_model - INFO - === Starte Training des Verhaltensanalyse-Modells ===
+2025-08-24 10:10:02,222 - train_behavioral_model - INFO - Generiere 10000 synthetische Trainingsbeispiele...
+2025-08-24 10:10:02,225 - train_behavioral_model - ERROR - Fehler während des Trainings: 'numpy.random.mtrand.RandomState' object has no attribute 'integers'
+Traceback (most recent call last):
+  File "C:\Users\lautc\OneDrive\Desktop\Projekt Ki\Server fertig\NetzDefender_AI_Security_Suite\01_Core_System\scripts\train_behavioral_model.py", line 229, in main
+    df = generate_training_data()
+  File "C:\Users\lautc\OneDrive\Desktop\Projekt Ki\Server fertig\NetzDefender_AI_Security_Suite\01_Core_System\scripts\train_behavioral_model.py", line 98, in generate_training_data
+    rng.integers(150, 300, n_samples - n_normal)
+    ^^^^^^^^^^^^
+AttributeError: 'numpy.random.mtrand.RandomState' object has no attribute 'integers'
+2025-08-24 10:10:19,999 - train_behavioral_model - INFO - === Starte Training des Verhaltensanalyse-Modells ===
+2025-08-24 10:10:19,999 - train_behavioral_model - INFO - Generiere 10000 synthetische Trainingsbeispiele...
+2025-08-24 10:10:20,006 - train_behavioral_model - INFO - Daten generiert: 10000 Beispiele (8000 normal, 2000 Anomalien)
+2025-08-24 10:10:20,008 - train_behavioral_model - INFO - Beginne mit dem Training des Modells...
+2025-08-24 10:10:20,433 - train_behavioral_model - INFO - Modelltraining abgeschlossen
+2025-08-24 10:10:20,524 - train_behavioral_model - INFO - 
+Modellbewertung:
+2025-08-24 10:10:20,524 - train_behavioral_model - INFO - Genauigkeit (Accuracy): 0.8992
+2025-08-24 10:10:20,524 - train_behavioral_model - INFO - Präzision (Precision): 0.9960
+2025-08-24 10:10:20,524 - train_behavioral_model - INFO - Trefferquote (Recall): 0.4980
+2025-08-24 10:10:20,524 - train_behavioral_model - INFO - F1-Score: 0.6640
+2025-08-24 10:10:20,524 - train_behavioral_model - INFO - Konfusionsmatrix:
+[[7996, 4], [1004, 996]]
+2025-08-24 10:10:20,574 - train_behavioral_model - INFO - Modell gespeichert unter: models\behavioral_model.joblib
+2025-08-24 10:10:20,575 - train_behavioral_model - INFO - Scaler gespeichert unter: models\behavioral_scaler.joblib
+2025-08-24 10:10:20,576 - train_behavioral_model - INFO - Metadaten gespeichert unter: models\behavioral_model_metadata.json
+2025-08-24 10:10:20,576 - train_behavioral_model - INFO - === Training erfolgreich abgeschlossen ===

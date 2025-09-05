@@ -1,0 +1,24 @@
+{
+  "name": "LogEntry",
+  "type": "object",
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "Device",
+        "Threat",
+        "Firewall",
+        "System",
+        "User",
+        "Automation"
+      ]
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "category",
+    "message"
+  ]
+}

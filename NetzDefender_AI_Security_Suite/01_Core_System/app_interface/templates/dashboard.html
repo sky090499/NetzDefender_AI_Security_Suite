@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetzDefender AI - Security Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* 
+         * CSS reset: Setzt alle Margins und Paddings auf 0 und aktiviert die 
+         * box-sizing auf border-box, damit die Breite und H he eines Elements 
+         * inklusive Padding und Border berechnet wird.
+         */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0,0,0,0.2);
+            padding: 1rem 2rem;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header h1 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .header .status {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .card h2 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .chat-container {
+            grid-column: 1 / -1;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: #2196F3;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.ai {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .chat-input input::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .chat-input button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            background: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: #45a049;
+        }
+
+        .suggestions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .suggestion {
+            background: rgba(255,255,255,0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .suggestion:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .attack-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .attack-item {
+            background: rgba(255,255,255,0.05);
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #f44336;
+        }
+
+        .attack-item.medium {
+            border-left-color: #ff9800;
+        }
+
+        .attack-item.low {
+            border-left-color: #4caf50;
+        }
+
+        .attack-time {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            opacity: 0.7;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background: #f44336;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>
+            <i class="fas fa-shield-alt"></i>
+            NetzDefender AI Dashboard
+        </h1>
+        <div class="status">
+            <div class="status-indicator"></div>
+            <span id="system-status">System Online</span>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Statistiken Card -->
+        <div class="card">
+            <h2><i class="fas fa-chart-bar"></i> Live Statistiken</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="attacks-today">-</div>
+                    <div class="stat-label">Angriffe Heute</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="suspicious-ips">-</div>
+                    <div class="stat-label">Verdächtige IPs</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="total-alerts">-</div>
+                    <div class="stat-label">Alerts</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="connections">-</div>
+                    <div class="stat-label">Verbindungen</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Letzte Angriffe Card -->
+        <div class="card">
+            <h2><i class="fas fa-exclamation-triangle"></i> Letzte Angriffe</h2>
+            <div class="attack-list" id="recent-attacks">
+                <div class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Lade Daten...
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Chat Card -->
+        <div class="card chat-container">
+            <h2><i class="fas fa-robot"></i> AI Assistent</h2>
+            <div class="chat-messages" id="chat-messages">
+                <div class="message ai">
+                    <strong>NetzDefender AI:</strong> Hallo! Ich bin dein intelligenter Sicherheitsassistent. Frage mich alles über Angriffe, Systemstatus oder Statistiken!
+                    <div class="suggestions">
+                        <span class="suggestion" onclick="sendMessage('Gab es heute Angriffe?')">Heutige Angriffe</span>
+                        <span class="suggestion" onclick="sendMessage('Systemstatus prüfen')">Systemstatus</span>
+                        <span class="suggestion" onclick="sendMessage('Zeige Statistiken')">Statistiken</span>
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chat-input" placeholder="Frage den AI Assistenten..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Globale Variablen
+        let chatMessages = document.getElementById('chat-messages');
+        let chatInput = document.getElementById('chat-input');
+
+        // Initialisierung
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+            setupAutoRefresh();
+        });
+
+        // Dashboard Daten laden
+        async function loadDashboardData() {
+            try {
+                // System Status
+                const statusResponse = await fetch('/api/system/status');
+                const statusData = await statusResponse.json();
+                
+                if (statusData.success) {
+                    updateSystemStatus(statusData.status);
+                }
+
+                // Angriffs-Zusammenfassung
+                const summaryResponse = await fetch('/api/attacks/summary');
+                const summaryData = await summaryResponse.json();
+                
+                if (summaryData.success) {
+                    updateStatistics(summaryData.summary);
+                }
+
+                // Letzte Angriffe
+                const attacksResponse = await fetch('/api/attacks/recent?limit=10');
+                const attacksData = await attacksResponse.json();
+                
+                if (attacksData.success) {
+                    updateRecentAttacks(attacksData.attacks);
+                }
+
+            } catch (error) {
+                console.error('Fehler beim Laden der Dashboard-Daten:', error);
+                showNotification('Fehler beim Laden der Daten', 'error');
+            }
+        }
+
+        // System Status aktualisieren
+        function updateSystemStatus(status) {
+            document.getElementById('system-status').textContent = 
+                status.system_running ? 'System Online' : 'System Offline';
+            
+            document.getElementById('attacks-today').textContent = status.total_alerts || 0;
+            document.getElementById('suspicious-ips').textContent = status.suspicious_ips || 0;
+            document.getElementById('total-alerts').textContent = status.total_alerts || 0;
+            document.getElementById('connections').textContent = status.total_connections || 0;
+        }
+
+        // Statistiken aktualisieren
+        function updateStatistics(summary) {
+            document.getElementById('attacks-today').textContent = summary.total_attacks || 0;
+        }
+
+        // Letzte Angriffe aktualisieren
+        function updateRecentAttacks(attacks) {
+            const container = document.getElementById('recent-attacks');
+            
+            if (attacks.length === 0) {
+                container.innerHTML = '<div class="loading">Keine aktuellen Angriffe - System sicher!</div>';
+                return;
+            }
+
+            container.innerHTML = attacks.map(attack => `
+                <div class="attack-item ${attack.severity?.toLowerCase() || 'medium'}">
+                    <strong>${attack.event_type || 'Unbekannt'}</strong> von ${attack.source_ip}
+                    <div class="attack-time">${new Date(attack.timestamp).toLocaleString('de-DE')}</div>
+                    <div style="font-size: 0.8rem; opacity: 0.8;">${attack.description || ''}</div>
+                </div>
+            `).join('');
+        }
+
+        // Chat Funktionen
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function sendMessage(message) {
+            chatInput.value = message;
+            sendChatMessage();
+        }
+
+        async function sendChatMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // User Message anzeigen
+            addChatMessage(message, 'user');
+            chatInput.value = '';
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        user_id: 'dashboard_user'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    addChatMessage(data.response, 'ai', data.suggestions);
+                } else {
+                    addChatMessage('Entschuldigung, es gab einen Fehler bei der Verarbeitung.', 'ai');
+                }
+
+            } catch (error) {
+                console.error('Chat-Fehler:', error);
+                addChatMessage('Verbindungsfehler zum AI-Assistenten.', 'ai');
+            }
+        }
+
+        function addChatMessage(message, sender, suggestions = []) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            let content = `<strong>${sender === 'user' ? 'Du' : 'NetzDefender AI'}:</strong> ${message}`;
+            
+            if (suggestions && suggestions.length > 0) {
+                content += '<div class="suggestions">';
+                suggestions.forEach(suggestion => {
+                    content += `<span class="suggestion" onclick="sendMessage('${suggestion}')">${suggestion}</span>`;
+                });
+                content += '</div>';
+            }
+            
+            messageDiv.innerHTML = content;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Auto-Refresh Setup
+        function setupAutoRefresh() {
+            setInterval(loadDashboardData, 30000); // Alle 30 Sekunden
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type} show`;
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Simulated Real-time Updates (für Demo)
+        function simulateRealTimeUpdate() {
+            // Simuliere neue Angriffe für Demo
+            if (Math.random() < 0.1) { // 10% Chance
+                showNotification('Neuer Angriff erkannt!', 'error');
+                loadDashboardData();
+            }
+        }
+
+        setInterval(simulateRealTimeUpdate, 10000); // Alle 10 Sekunden prüfen
+    </script>
+</body>
+</html>

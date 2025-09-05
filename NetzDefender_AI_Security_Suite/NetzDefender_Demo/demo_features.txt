@@ -1,0 +1,31 @@
+=== NETZDEFENDER DEMO VERSION ===
+
+DIESE VERSION KANN FOLGENDES:
+
+1. ECHTZEIT-ÜBERWACHUNG
+   - Live-Erkennung von Netzwerkverkehr
+   - Visualisierung von normalem und bösartigem Traffic
+
+2. ANGRIFFSERKENNUNG
+   - Erkennung von SQL-Injection-Angriffen
+   - XSS (Cross-Site Scripting) Erkennung
+   - Path Traversal Angriffserkennung
+   - Echtzeit-Benachrichtigungen
+
+3. INTERAKTIVES DASHBOARD
+   - Live-Statistiken
+   - Farbliche Hervorhebung von Angriffen
+   - Angriffsprotokoll mit Zeitstempeln
+   - Manuelle Angriffssimulation
+
+4. VISUELLE DARSTELLUNG
+   - Übersichtliche Angriffsstatistiken
+   - Farbkodierte Schweregrade
+   - Tooltips mit Erklärungen
+
+5. DEMO-FUNKTIONEN
+   - "Angriff simulieren"-Button
+   - Vordefinierte Angriffsmuster
+   - Echtzeit-Aktualisierung
+
+HINWEIS: Dies ist eine eingeschränkte Demo-Version mit simulierten Daten. Die volle Version bietet erweiterte Funktionen und echte Netzwerküberwachung.

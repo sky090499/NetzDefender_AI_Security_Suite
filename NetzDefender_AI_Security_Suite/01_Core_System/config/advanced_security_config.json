@@ -1,0 +1,42 @@
+{
+    "upload_folder": "uploads",
+    "zero_day_protection": {
+        "enabled": true,
+        "score_threshold": 70,
+        "whitelist": [],
+        "blacklist": [],
+        "sensitivity": "high"
+    },
+    "behavioral_analysis": {
+        "enabled": true,
+        "model_path": "models/behavioral_model.joblib",
+        "scaler_path": "models/behavioral_scaler.joblib",
+        "anomaly_threshold": -0.3,
+        "auto_train": true,
+        "training_interval_hours": 24
+    },
+    "sandbox": {
+        "enabled": true,
+        "sandbox_dir": "sandbox",
+        "timeout_seconds": 30,
+        "max_file_size_mb": 50,
+        "auto_cleanup": true
+    },
+    "threat_intelligence": {
+        "enabled": true,
+        "sources": ["virustotal", "alienvault"],
+        "update_interval": 3600
+    },
+    "api": {
+        "host": "0.0.0.0",
+        "port": 5005,
+        "debug": false,
+        "enable_swagger": true
+    },
+    "logging": {
+        "level": "INFO",
+        "file": "logs/advanced_security_api.log",
+        "max_size_mb": 10,
+        "backup_count": 5
+    }
+}

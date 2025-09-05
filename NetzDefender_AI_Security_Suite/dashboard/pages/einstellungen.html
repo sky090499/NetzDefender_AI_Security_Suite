@@ -1,0 +1,267 @@
+<div class="space-y-8">
+    <h2 class="text-2xl font-semibold">Einstellungen</h2>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Sidebar Navigation -->
+        <div class="lg:col-span-3 space-y-1">
+            <button data-tab="general" class="settings-tab w-full text-left px-4 py-3 rounded-lg bg-teal-500/20 text-teal-300 font-medium flex items-center">
+                <i data-lucide="settings-2" class="h-5 w-5 mr-3"></i>
+                Allgemein
+            </button>
+            <button data-tab="security" class="settings-tab w-full text-left px-4 py-3 rounded-lg hover:bg-gray-800/50 text-gray-300 font-medium flex items-center">
+                <i data-lucide="shield" class="h-5 w-5 mr-3"></i>
+                Sicherheit
+            </button>
+            <button data-tab="notifications" class="settings-tab w-full text-left px-4 py-3 rounded-lg hover:bg-gray-800/50 text-gray-300 font-medium flex items-center">
+                <i data-lucide="bell" class="h-5 w-5 mr-3"></i>
+                Benachrichtigungen
+            </button>
+            <button data-tab="appearance" class="settings-tab w-full text-left px-4 py-3 rounded-lg hover:bg-gray-800/50 text-gray-300 font-medium flex items-center">
+                <i data-lucide="palette" class="h-5 w-5 mr-3"></i>
+                Darstellung
+            </button>
+            <button data-tab="backup" class="settings-tab w-full text-left px-4 py-3 rounded-lg hover:bg-gray-800/50 text-gray-300 font-medium flex items-center">
+                <i data-lucide="hard-drive" class="h-5 w-5 mr-3"></i>
+                Backup & Wiederherstellung
+            </button>
+            <button data-tab="about" class="settings-tab w-full text-left px-4 py-3 rounded-lg hover:bg-gray-800/50 text-gray-300 font-medium flex items-center">
+                <i data-lucide="info" class="h-5 w-5 mr-3"></i>
+                Über SecuraNet
+            </button>
+        </div>
+        
+        <!-- Content Area -->
+        <div class="lg:col-span-9">
+            <!-- General Settings -->
+            <div id="general-settings" class="settings-content">
+                <div class="bg-gray-800 rounded-2xl border border-gray-700/50 p-6">
+                    <h3 class="text-lg font-semibold mb-6">Allgemeine Einstellungen</h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Dashboard-Name</label>
+                            <input type="text" value="SecuraNet Dashboard" class="w-full bg-gray-700/50 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                            <p class="mt-1 text-xs text-gray-400">Der Name wird in der Seitenleiste und im Browser-Tab angezeigt.</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Zeitzone</label>
+                            <select class="w-full bg-gray-700/50 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                <option>Berlin, Deutschland (GMT+1)</option>
+                                <option>London, UK (GMT+0)</option>
+                                <option>New York, USA (GMT-4)</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Sprache</label>
+                            <select class="w-full bg-gray-700/50 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                                <option>Deutsch</option>
+                                <option>English</option>
+                                <option>Français</option>
+                                <option>Español</option>
+                            </select>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-gray-700/50">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-medium text-gray-200">Dunkelmodus</h4>
+                                    <p class="text-sm text-gray-400">Aktivieren Sie den Dunkelmodus für eine bessere Sichtbarkeit bei schlechten Lichtverhältnissen.</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" checked class="sr-only peer">
+                                    <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 flex justify-end">
+                        <button class="px-6 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg">Änderungen speichern</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Security Settings (initially hidden) -->
+            <div id="security-settings" class="settings-content hidden">
+                <div class="bg-gray-800 rounded-2xl border border-gray-700/50 p-6">
+                    <h3 class="text-lg font-semibold mb-6">Sicherheitseinstellungen</h3>
+                    <p class="text-gray-400 mb-6">Verwalten Sie die Sicherheitseinstellungen für Ihr SecuraNet Dashboard.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="p-4 bg-gray-700/30 rounded-lg border-l-4 border-yellow-500">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <i data-lucide="alert-triangle" class="h-5 w-5 text-yellow-400"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <h4 class="text-sm font-medium text-yellow-300">Sicherheitshinweis</h4>
+                                    <div class="mt-1 text-sm text-yellow-200">
+                                        <p>Stellen Sie sicher, dass Sie ein sicheres Passwort verwenden und die Zwei-Faktor-Authentifizierung aktiviert haben.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-200 mb-4">Zugriffskontrolle</h4>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 bg-gray-700/30 rounded-lg">
+                                    <div>
+                                        <p class="font-medium">Zwei-Faktor-Authentifizierung</p>
+                                        <p class="text-sm text-gray-400">Erhöhte Sicherheit für Ihr Konto</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only peer" checked>
+                                        <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+                                    </label>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 bg-gray-700/30 rounded-lg">
+                                    <div>
+                                        <p class="font-medium">Automatische Abmeldung</p>
+                                        <p class="text-sm text-gray-400">Nach 30 Minuten Inaktivität</p>
+                                    </div>
+                                    <label class="relative inline-flex items-center cursor-pointer">
+                                        <input type="checkbox" class="sr-only peer">
+                                        <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-600"></div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4 border-t border-gray-700/50">
+                            <h4 class="font-medium text-gray-200 mb-4">Sitzungen</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3 bg-gray-700/30 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="h-10 w-10 rounded-full bg-teal-500/20 flex items-center justify-center">
+                                            <i data-lucide="monitor" class="h-5 w-5 text-teal-400"></i>
+                                        </div>
+                                        <div class="ml-3">
+                                            <p class="text-sm font-medium">Windows 11 • Chrome</p>
+                                            <p class="text-xs text-gray-400">Aktuelle Sitzung • Berlin, DE</p>
+                                        </div>
+                                    </div>
+                                    <button class="text-red-400 hover:text-red-300">
+                                        <i data-lucide="log-out" class="h-4 w-4"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-3 bg-gray-700/30 rounded-lg opacity-50">
+                                    <div class="flex items-center">
+                                        <div class="h-10 w-10 rounded-full bg-gray-700 flex items-center justify-center">
+                                            <i data-lucide="smartphone" class="h-5 w-5 text-gray-500"></i>
+                                        </div>
+                                        <div class="ml-3">
+                                            <p class="text-sm font-medium text-gray-400">iOS • Safari</p>
+                                            <p class="text-xs text-gray-500">Vor 2 Tagen • München, DE</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs px-2 py-1 bg-gray-700 text-gray-400 rounded">Abgemeldet</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 pt-6 border-t border-gray-700/50">
+                        <h4 class="font-medium text-red-400 mb-3">Gefährliche Einstellungen</h4>
+                        <button class="px-4 py-2 bg-red-600/20 hover:bg-red-600/30 text-red-400 rounded-lg border border-red-500/30 flex items-center gap-2">
+                            <i data-lucide="alert-triangle" class="h-4 w-4"></i>
+                            Alle Sitzungen abmelden
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other settings tabs would go here with similar structure -->
+            <div id="notifications-settings" class="settings-content hidden">
+                <div class="bg-gray-800 rounded-2xl border border-gray-700/50 p-6">
+                    <h3 class="text-lg font-semibold mb-6">Benachrichtigungseinstellungen</h3>
+                    <p class="text-gray-400">Konfigurieren Sie, wie und wann Sie Benachrichtigungen erhalten möchten.</p>
+                </div>
+            </div>
+            
+            <div id="appearance-settings" class="settings-content hidden">
+                <div class="bg-gray-800 rounded-2xl border border-gray-700/50 p-6">
+                    <h3 class="text-lg font-semibold mb-6">Darstellung</h3>
+                    <p class="text-gray-400">Passen Sie das Aussehen des Dashboards an Ihre Vorlieben an.</p>
+                </div>
+            </div>
+            
+            <div id="backup-settings" class="settings-content hidden">
+                <div class="bg-gray-800 rounded-2xl border border-gray-700/50 p-6">
+                    <h3 class="text-lg font-semibold mb-6">Backup & Wiederherstellung</h3>
+                    <p class="text-gray-400">Verwalten Sie Ihre Sicherungen und stellen Sie bei Bedarf wieder her.</p>
+                </div>
+            </div>
+            
+            <div id="about-settings" class="settings-content hidden">
+                <div class="bg-gray-800 rounded-2xl border border-gray-700/50 p-6">
+                    <div class="text-center py-8">
+                        <div class="mx-auto h-16 w-16 bg-teal-500/20 rounded-2xl flex items-center justify-center mb-4">
+                            <i data-lucide="shield-check" class="h-8 w-8 text-teal-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">SecuraNet Dashboard</h3>
+                        <p class="text-gray-400 mt-2">Version 1.0.0</p>
+                        
+                        <div class="mt-8 pt-6 border-t border-gray-700/50 text-left space-y-4">
+                            <div>
+                                <h4 class="font-medium text-gray-200">Über SecuraNet</h4>
+                                <p class="text-sm text-gray-400 mt-1">Eine leistungsstarke Sicherheitslösung für Ihr Netzwerk. Entwickelt mit ❤️ in Deutschland.</p>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-medium text-gray-200 mt-4">Lizenz</h4>
+                                <p class="text-sm text-gray-400 mt-1">© 2024 SecuraNet GmbH. Alle Rechte vorbehalten.</p>
+                            </div>
+                            
+                            <div class="pt-4">
+                                <button class="text-sm text-teal-400 hover:text-teal-300 flex items-center">
+                                    <i data-lucide="file-text" class="h-4 w-4 mr-2"></i>
+                                    Lizenzbedingungen anzeigen
+                                </button>
+                                <button class="text-sm text-teal-400 hover:text-teal-300 flex items-center mt-2">
+                                    <i data-lucide="shield" class="h-4 w-4 mr-2"></i>
+                                    Datenschutzerklärung
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Settings tab switching
+function setupSettingsTabs() {
+    const tabs = document.querySelectorAll('.settings-tab');
+    const contents = document.querySelectorAll('.settings-content');
+    
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.getAttribute('data-tab');
+            
+            // Update active tab
+            tabs.forEach(t => {
+                t.classList.remove('bg-teal-500/20', 'text-teal-300');
+                t.classList.add('hover:bg-gray-800/50', 'text-gray-300');
+            });
+            tab.classList.remove('hover:bg-gray-800/50', 'text-gray-300');
+            tab.classList.add('bg-teal-500/20', 'text-teal-300');
+            
+            // Show target content
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+            document.getElementById(`${target}-settings`).classList.remove('hidden');
+        });
+    });
+}
+
+// Initialize settings tabs when page loads
+document.addEventListener('DOMContentLoaded', setupSettingsTabs);
+</script>

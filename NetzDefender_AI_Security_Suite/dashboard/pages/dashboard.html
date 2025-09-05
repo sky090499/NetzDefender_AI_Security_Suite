@@ -1,0 +1,135 @@
+<div class="space-y-8">
+    <!-- Top Row: Stat Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="bg-gray-800 p-5 rounded-2xl border border-gray-700/50 flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-400">Gesamte Geräte</p>
+                <p class="text-3xl font-bold" id="total-devices">0</p>
+            </div>
+            <div class="p-3 rounded-xl bg-blue-500/20">
+                <i data-lucide="server" class="h-7 w-7 text-blue-300"></i>
+            </div>
+        </div>
+        <div class="bg-gray-800 p-5 rounded-2xl border border-gray-700/50 flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-400">Aktive Geräte</p>
+                <p class="text-3xl font-bold text-green-400" id="online-devices">0</p>
+            </div>
+            <div class="p-3 rounded-xl bg-green-500/20">
+                <i data-lucide="wifi" class="h-7 w-7 text-green-300"></i>
+            </div>
+        </div>
+        <div class="bg-gray-800 p-5 rounded-2xl border border-gray-700/50 flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-400">Gesamter Traffic</p>
+                <p class="text-3xl font-bold" id="total-traffic">0 MB</p>
+            </div>
+            <div class="p-3 rounded-xl bg-purple-500/20">
+                <i data-lucide="bar-chart-3" class="h-7 w-7 text-purple-300"></i>
+            </div>
+        </div>
+        <div class="bg-gray-800 p-5 rounded-2xl border border-gray-700/50 flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-400">Blockierte Bedrohungen</p>
+                <p class="text-3xl font-bold text-red-400" id="threats-blocked">0</p>
+            </div>
+            <div class="p-3 rounded-xl bg-red-500/20">
+                <i data-lucide="shield-alert" class="h-7 w-7 text-red-300"></i>
+            </div>
+        </div>
+        <div class="bg-gray-800 p-5 rounded-2xl border border-gray-700/50 flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-400">Aktuelle Bandbreite</p>
+                <p class="text-3xl font-bold" id="bandwidth-usage">0 MB/s</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-500/20">
+                <i data-lucide="zap" class="h-7 w-7 text-amber-300"></i>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Live Traffic Graph -->
+      <div class="lg:col-span-2 bg-gray-800 p-6 rounded-2xl border border-gray-700/50">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-semibold">Netzwerk-Traffic in Echtzeit</h3>
+            <div class="text-sm text-gray-400">Aktualisiert alle 5s</div>
+        </div>
+        <div style="height: 350px;">
+            <canvas id="traffic-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Gerätedetails -->
+      <div class="lg:col-span-1 bg-gray-800 p-6 rounded-2xl border border-gray-700/50">
+          <h3 class="text-xl font-semibold mb-4">Gerätedetails</h3>
+          <div id="device-details" class="space-y-4">
+              <div class="text-center py-8 text-gray-500">
+                  <i data-lucide="monitor" class="h-8 w-8 mx-auto mb-2"></i>
+                  <p>Wählen Sie ein Gerät aus</p>
+              </div>
+          </div>
+          
+          <div class="mt-6 pt-4 border-t border-gray-700/50">
+              <h4 class="font-medium mb-3">Schnellaktionen</h4>
+              <div class="grid grid-cols-2 gap-2">
+                  <button class="flex items-center justify-center gap-2 bg-blue-500/10 hover:bg-blue-500/20 text-blue-300 px-3 py-2 rounded-lg text-sm transition-colors">
+                      <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+                      <span>Neu laden</span>
+                  </button>
+                  <button class="flex items-center justify-center gap-2 bg-red-500/10 hover:bg-red-500/20 text-red-300 px-3 py-2 rounded-lg text-sm transition-colors">
+                      <i data-lucide="shield-off" class="h-4 w-4"></i>
+                      <span>Blockieren</span>
+                  </button>
+                  <button class="flex items-center justify-center gap-2 bg-yellow-500/10 hover:bg-yellow-500/20 text-yellow-300 px-3 py-2 rounded-lg text-sm transition-colors">
+                      <i data-lucide="alert-circle" class="h-4 w-4"></i>
+                      <span>Melden</span>
+                  </button>
+                  <button class="flex items-center justify-center gap-2 bg-gray-700/50 hover:bg-gray-700 text-gray-300 px-3 py-2 rounded-lg text-sm transition-colors">
+                      <i data-lucide="more-horizontal" class="h-4 w-4"></i>
+                      <span>Mehr</span>
+                  </button>
+              </div>
+          </div>
+      </div>
+    </div>
+
+     <!-- Bottom Row: Top Lists -->
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+         <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700/50">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-semibold">Netzwerkgeräte</h3>
+                <button id="refresh-devices" class="p-1 hover:bg-gray-700 rounded-full" title="Aktualisieren">
+                    <i data-lucide="refresh-cw" class="h-5 w-5"></i>
+                </button>
+            </div>
+            <div id="loading-devices" class="text-center py-4" style="display: none;">
+                <i data-lucide="loader-2" class="h-8 w-8 mx-auto animate-spin text-blue-400"></i>
+                <p class="mt-2 text-gray-400">Lade Geräte...</p>
+            </div>
+            <div id="error-devices" class="text-center py-4 text-red-400" style="display: none;">
+                <i data-lucide="alert-circle" class="h-8 w-8 mx-auto"></i>
+                <p class="mt-2">Fehler beim Laden der Geräteliste</p>
+            </div>
+            <div id="devices-container" class="space-y-3">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 mx-auto"></div>
+                <p class="mt-2 text-sm text-gray-400">Lade Geräte...</p>
+            </div>
+            <div id="devices-list" class="space-y-3 max-h-96 overflow-y-auto pr-2">
+                <!-- Wird dynamisch mit JavaScript befüllt -->
+            </div>
+            <div id="devices-error" class="hidden text-center py-4 text-red-400">
+                <i data-lucide="alert-circle" class="h-6 w-6 mx-auto mb-2"></i>
+                <p>Geräte konnten nicht geladen werden.</p>
+                <button onclick="loadDevices()" class="mt-2 text-sm text-blue-400 hover:underline">
+                    Erneut versuchen
+                </button>
+            </div>
+         </div>
+         <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700/50">
+            <h3 class="text-xl font-semibold mb-4">Top 5 genutzte Ports</h3>
+            <!-- Content for Top Ports -->
+         </div>
+     </div>
+</div>

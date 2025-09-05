@@ -1,0 +1,31 @@
+{
+  "name": "FirewallRule",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "Allow",
+        "Block"
+      ]
+    }
+  },
+  "required": [
+    "name",
+    "source",
+    "destination",
+    "action"
+  ]
+}

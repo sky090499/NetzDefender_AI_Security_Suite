@@ -1,0 +1,18 @@
+[2025-08-24 04:02:05] [INFO] Dies ist eine Info-Meldung
+[2025-08-24 04:02:05] [WARNING] Dies ist eine Warnung
+[2025-08-24 04:02:05] [ERROR] Dies ist ein Fehler
+[2025-08-24 04:02:05] [WARNING] ANGRIFF ERKANNT - IP: 192.168.1.100 - Typ: SQL Injection - Details: SELECT * FROM users
+[2025-08-24 04:02:05] [WARNING] ANGRIFF ERKANNT - IP: 10.0.0.15 - Typ: XSS - Details: <script>alert('XSS')</script>
+[2025-08-24 04:02:05] [WARNING] ANGRIFF ERKANNT - IP: 172.16.0.5 - Typ: Brute Force - Details: Failed login attempts: 15
+[2025-08-24 04:02:05] [INFO] Test mit Umlauten: äöüß
+[2025-08-24 04:02:05] [INFO] Test mit Sonderzeichen: !@#$%^&*()
+[2025-08-24 04:02:05] [WARNING] Test mit Emoji: 🚨 ALARM 🚨
+[2025-08-24 04:04:47] [INFO] Dies ist eine Info-Meldung
+[2025-08-24 04:04:47] [WARNING] Dies ist eine Warnung
+[2025-08-24 04:04:47] [ERROR] Dies ist ein Fehler
+[2025-08-24 04:04:47] [WARNING] ANGRIFF ERKANNT - IP: 192.168.1.100 - Typ: SQL Injection - Details: SELECT * FROM users
+[2025-08-24 04:04:47] [WARNING] ANGRIFF ERKANNT - IP: 10.0.0.15 - Typ: XSS - Details: <script>alert('XSS')</script>
+[2025-08-24 04:04:47] [WARNING] ANGRIFF ERKANNT - IP: 172.16.0.5 - Typ: Brute Force - Details: Failed login attempts: 15
+[2025-08-24 04:04:47] [INFO] Test mit Umlauten: äöüß
+[2025-08-24 04:04:47] [INFO] Test mit Sonderzeichen: !@#$%^&*()
+[2025-08-24 04:04:47] [WARNING] Test mit Emoji: 🚨 ALARM 🚨

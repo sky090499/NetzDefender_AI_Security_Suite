@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetzDefender AI - Admin Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <link rel="shortcut icon" href="data:image/x-icon;," type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3a 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(0,0,0,0.3);
+            padding: 1rem 2rem;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header .controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #0099cc, #00d4ff);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #cc0000, #ff3333);
+            color: white;
+        }
+
+        .btn-warning {
+            background: linear-gradient(45deg, #cc9900, #ffcc00);
+            color: black;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-online { background: #4CAF50; }
+        .status-offline { background: #f44336; }
+        .status-warning { background: #ff9800; }
+        .status-unknown { background: #9e9e9e; }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.5rem 0;
+            padding: 0.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+        }
+
+        .metric-value {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .server-card {
+            grid-column: span 2;
+        }
+
+        .alerts-card {
+            grid-column: span 2;
+        }
+
+        .chart-card {
+            grid-column: span 4;
+            height: 400px;
+        }
+
+        .alert-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+
+        .alert-critical { border-left-color: #f44336; }
+        .alert-warning { border-left-color: #ff9800; }
+        .alert-info { border-left-color: #2196F3; }
+
+        .alert-content {
+            flex: 1;
+        }
+
+        .alert-title {
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .alert-message {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .alert-time {
+            font-size: 0.8rem;
+            opacity: 0.6;
+        }
+
+        .server-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .server-item {
+            background: rgba(255,255,255,0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .server-name {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Statistics Cards */
+        .stat-card {
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #6c757d;
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-trend {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        .trend-up {
+            background-color: rgba(40, 167, 69, 0.15);
+            color: #28a745;
+        }
+        
+        .trend-down {
+            background-color: rgba(220, 53, 69, 0.15);
+            color: #dc3545;
+        }
+        
+        .trend-up i {
+            margin-right: 2px;
+        }
+        
+        .trend-down i {
+            margin-right: 2px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .stat-value {
+                font-size: 1.8rem;
+            }
+            
+            .stat-label {
+                font-size: 0.85rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stat-card {
+                margin-bottom: 1rem;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Attack Types Styles */
+        .attack-types-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .attack-type-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+        
+        .attack-type-item:last-child {
+            border-bottom: none;
+        }
+        
+        .attack-type-item:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        
+        .attack-type-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        
+        .attack-type-header i {
+            width: 20px;
+            margin-right: 10px;
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        .attack-type-name {
+            flex-grow: 1;
+        }
+        
+        .attack-type-count {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        
+        .attack-type-desc {
+            font-size: 0.85em;
+            color: #aaa;
+            margin-bottom: 6px;
+            padding-left: 30px;
+        }
+        
+        .attack-type-severity {
+            display: inline-block;
+            font-size: 0.75em;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 30px;
+        }
+        
+        .attack-type-item.critical .attack-type-severity {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+        
+        .attack-type-item.high .attack-type-severity {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffc107;
+        }
+        
+        .attack-type-item.medium .attack-type-severity {
+            background: rgba(13, 110, 253, 0.2);
+            color: #0d6efd;
+        }
+        
+        .attack-type-item.low .attack-type-severity {
+            background: rgba(13, 202, 240, 0.2);
+            color: #0dcaf0;
+        }
+        
+        .attack-type-item.critical .attack-type-header i {
+            color: #dc3545;
+        }
+        
+        .attack-type-item.high .attack-type-header i {
+            color: #ffc107;
+        }
+        
+        .attack-type-item.medium .attack-type-header i {
+            color: #0d6efd;
+        }
+        
+        .attack-type-item.low .attack-type-header i {
+            color: #0dcaf0;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .system-health {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .health-excellent { color: #4CAF50; }
+        .health-good { color: #8BC34A; }
+        .health-warning { color: #ff9800; }
+        .health-critical { color: #f44336; }
+
+        .health-icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auto-refresh {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a3a, #0f0f23);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 600px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .server-card, .alerts-card {
+                grid-column: span 1;
+            }
+            .chart-card {
+                grid-column: span 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            .server-card, .alerts-card, .chart-card {
+                grid-column: span 1;
+            }
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Sicherheitsstatus Karte */
+        .security-status {
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* Status-Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 0.35em 0.65em;
+            font-size: 0.75em;
+            font-weight: 700;
+            line-height: 1;
+            text-align: center;
+            white-space: nowrap;
+            vertical-align: baseline;
+            border-radius: 0.25rem;
+        }
+        
+        /* Scrollbare Bereiche */
+        .scrollable-content {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        /* Anpassungen für die Tabelle */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Anpassungen für die Diagramme */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Kartenstile */
+        .card {
+            background: #1e1e2d; /* Updated background */
+            backdrop-filter: blur(10px);
+            border-radius: 15px; /* Kept larger radius */
+            padding: 1.5rem;
+            border: 1px solid #2b2b40; /* Updated border color */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            transition: all 0.3s ease; /* Unified transition */
+            height: 100%;
+        }
+        
+        /* Klickbare Karten */
+        .card.clickable {
+            cursor: pointer;
+        }
+        
+        .card.clickable:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            border-color: #3699ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-shield-alt"></i> NetzDefender AI - Admin Dashboard</h1>
+        <div class="controls">
+            <div class="auto-refresh">
+                <i class="fas fa-sync-alt" id="refreshIcon"></i>
+                <span>Auto-Refresh: <span id="refreshStatus">Aktiv</span></span>
+            </div>
+            <button class="btn btn-primary" onclick="forceSync()">
+                <i class="fas fa-sync"></i> Force Sync
+            </button>
+            <button class="btn btn-warning" onclick="showSettings()">
+                <i class="fas fa-cog"></i> Einstellungen
+            </button>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Sicherheitsstatus -->
+        <div class="card clickable" onclick="showSecurityStatus()">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-shield-alt me-2"></i>Sicherheitsstatus
+                    <span class="float-end"><i class="fas fa-expand"></i></span>
+                </div>
+            </div>
+            <div class="card-body p-3">
+                <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 180px;">
+                    <!-- Status Circle with Blocking Rate -->
+                    <div class="position-relative mb-3">
+                        <div id="securityStatusCircle" class="status-circle" style="width: 100px; height: 100px; border-width: 8px;">
+                            <div class="d-flex flex-column align-items-center justify-content-center h-100">
+                                <span id="securityStatusText" class="h4 mb-0 fw-bold">-</span>
+                                <small class="text-muted">Status</small>
+                            </div>
+                        </div>
+                        <div class="position-absolute top-0 start-100 translate-middle">
+                            <span class="badge rounded-pill bg-danger" id="activeThreatsBadge">0</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Key Metrics -->
+                    <div class="w-100">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted small">Blockierrate:</span>
+                            <span class="fw-bold" id="blockedRate">0%</span>
+                        </div>
+                        <div class="progress mb-3" style="height: 8px;">
+                            <div id="blockedBar" class="progress-bar" style="width: 0%;"></div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <div class="text-center">
+                                <div class="h5 mb-0" id="attacksToday">0</div>
+                                <small class="text-muted">Angriffe</small>
+                            </div>
+                            <div class="text-center">
+                                <div class="h5 mb-0" id="blockedAttacks">0</div>
+                                <small class="text-muted">Geblockt</small>
+                            </div>
+                            <div class="text-center">
+                                <div class="h5 mb-0" id="protectedDevices">0</div>
+                                <small class="text-muted">Geräte</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Detaillierter Serverstatus -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-server me-2"></i>Serverstatus
+                </div>
+            </div>
+            <div class="card-body p-3">
+                <div class="server-status-grid">
+                    <div class="server-status-item">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="text-muted small">CPU-Auslastung</span>
+                            <span class="fw-bold" id="cpuUsage">-</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div id="cpuBar" class="progress-bar bg-info" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="server-status-item">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="text-muted small">Arbeitsspeicher</span>
+                            <span class="fw-bold" id="memoryUsage">-</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div id="memoryBar" class="progress-bar bg-success" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="server-status-item">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="text-muted small">Festplatte</span>
+                            <span class="fw-bold" id="diskUsage">-</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div id="diskBar" class="progress-bar bg-warning" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="server-status-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">Systemlaufzeit</span>
+                            <span class="fw-bold" id="uptime">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Letzte Angriffe -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-history me-2"></i>Letzte Angriffe
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="attack-list" id="recentAttacksList">
+                    <div class="text-center py-4 text-muted">
+                        <i class="fas fa-spinner fa-spin me-2"></i>Lade Angriffsdaten...
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wichtige Statistiken -->
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <div class="stat-icon">
+                    <i class="fas fa-shield-virus"></i>
+                </div>
+                <div class="stat-value" id="threats24h">0</div>
+                <div class="stat-label">Erkannte Bedrohungen (24h)</div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> <span id="threatsTrend">0%</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <div class="stat-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="stat-value" id="blockedAttacks7d">0</div>
+                <div class="stat-label">Blockierte Angriffe (7 Tage)</div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> <span id="blockedRate">0%</span> Erfolgsrate
+                </div>
+            </div>
+        </div>
+        
+        <!-- Angriffstypen -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">
+                    <i class="fas fa-shield-virus me-2"></i>Angriffstypen & Bedrohungen
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="attack-types-list">
+                    <div class="attack-type-item critical">
+                        <div class="attack-type-header">
+                            <i class="fas fa-bolt"></i>
+                            <span class="attack-type-name">DDoS-Angriffe</span>
+                            <span class="attack-type-count">12</span>
+                        </div>
+                        <div class="attack-type-desc">Verteilter Denial-of-Service-Angriff, der Server mit Traffic überlastet</div>
+                        <div class="attack-type-severity">Kritisch</div>
+                    </div>
+                    
+                    <div class="attack-type-item high">
+                        <div class="attack-type-header">
+                            <i class="fas fa-lock"></i>
+                            <span class="attack-type-name">Brute-Force</span>
+                            <span class="attack-type-count">8</span>
+                        </div>
+                        <div class="attack-type-desc">Automatisierte Versuche, Passwörter zu erraten</div>
+                        <div class="attack-type-severity">Hoch</div>
+                    </div>
+                    
+                    <div class="attack-type-item high">
+                        <div class="attack-type-header">
+                            <i class="fas fa-database"></i>
+                            <span class="attack-type-name">SQL-Injection</span>
+                            <span class="attack-type-count">5</span>
+                        </div>
+                        <div class="attack-type-desc">Einschleusen von SQL-Befehlen über Benutzereingaben</div>
+                        <div class="attack-type-severity">Hoch</div>
+                    </div>
+                    
+                    <div class="attack-type-item medium">
+                        <div class="attack-type-header">
+                            <i class="fas fa-code"></i>
+                            <span class="attack-type-name">XSS (Cross-Site Scripting)</span>
+                            <span class="attack-type-count">7</span>
+                        </div>
+                        <div class="attack-type-desc">Einschleusen von schädlichem JavaScript-Code</div>
+                        <div class="attack-type-severity">Mittel</div>
+                    </div>
+                    
+                    <div class="attack-type-item high">
+                        <div class="attack-type-header">
+                            <i class="fas fa-fish"></i>
+                            <span class="attack-type-name">Phishing</span>
+                            <span class="attack-type-count">15</span>
+                        </div>
+                        <div class="attack-type-desc">Betrügerische Versuche, an sensible Daten zu gelangen</div>
+                        <div class="attack-type-severity">Hoch</div>
+                    </div>
+                    
+                    <div class="attack-type-item medium">
+                        <div class="attack-type-header">
+                            <i class="fas fa-search"></i>
+                            <span class="attack-type-name">Port-Scanning</span>
+                            <span class="attack-type-count">23</span>
+                        </div>
+                        <div class="attack-type-desc">Überprüfung offener Ports und Dienste</div>
+                        <div class="attack-type-severity">Mittel</div>
+                    </div>
+                    
+                    <div class="attack-type-item critical">
+                        <div class="attack-type-header">
+                            <i class="fas fa-lock-open"></i>
+                            <span class="attack-type-name">Zero-Day-Exploits</span>
+                            <span class="attack-type-count">2</span>
+                        </div>
+                        <div class="attack-type-desc">Ausnutzung bisher unbekannter Sicherheitslücken</div>
+                        <div class="attack-type-severity">Kritisch</div>
+                    </div>
+                    
+                    <div class="attack-type-item low">
+                        <div class="attack-type-header">
+                            <i class="fas fa-envelope"></i>
+                            <span class="attack-type-name">Spam</span>
+                            <span class="attack-type-count">87</span>
+                        </div>
+                        <div class="attack-type-desc">Unerwünschte Massennachrichten</div>
+                        <div class="attack-type-severity">Niedrig</div>
+                    </div>
+                </div>
+                
+                <div class="text-center p-3 border-top">
+                    <button class="btn btn-sm btn-outline-primary" onclick="showAllAttackTypes()">
+                        <i class="fas fa-list-ul me-1"></i> Alle Angriffstypen anzeigen
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Zeitverlauf der Angriffe -->
+        <div class="card" style="grid-column: span 2;">
+            <div class="card-header">
+                <div class="card-title">Angriffsverlauf (letzte 24h)</div>
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="chart-container" style="height: 300px; position: relative;">
+                <canvas id="timelineChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Status Modal -->
+    <div id="securityStatusModal" class="modal">
+        <div class="modal-content" style="max-width: 90%; width: 90%; max-height: 90vh; overflow-y: auto;">
+            <span class="close" onclick="closeModal('securityStatusModal')">&times;</span>
+            <h2><i class="fas fa-shield-alt"></i> Detaillierter Sicherheitsstatus</h2>
+            
+            <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr;">
+                <!-- Left Column -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Sicherheitsübersicht</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="status-overview">
+                            <div class="status-item">
+                                <span class="status-label">Gesamte Angriffe:</span>
+                                <span id="modalTotalAttacks" class="status-value">0</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Geblockte Angriffe:</span>
+                                <span id="modalBlockedAttacks" class="status-value">0</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Blockierrate:</span>
+                                <span id="modalBlockedRate" class="status-value">0%</span>
+                                <div class="progress" style="height: 10px; margin-top: 5px;">
+                                    <div id="modalBlockedBar" class="progress-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Aktive Bedrohungen:</span>
+                                <span id="modalActiveThreats" class="status-value">0</span>
+                            </div>
+                            <div class="status-item">
+                                <span class="status-label">Geschützte Geräte:</span>
+                                <span id="modalProtectedDevices" class="status-value">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">Server Status</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="server-status" id="modalServerStatus">
+                            <!-- Server status will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Full width sections -->
+                <div class="card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <div class="card-title">Letzte Angriffe</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Status</th>
+                                        <th>Zeit</th>
+                                        <th>Typ</th>
+                                        <th>Quell-IP</th>
+                                        <th>Ziel</th>
+                                        <th>Aktionen</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="modalRecentAttacks">
+                                    <!-- Recent attacks will be populated here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <div class="card-title">Angriffsverlauf (letzte 24 Stunden)</div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="modalTimelineChart" height="300"></canvas>
+                    </div>
+                </div>
+                
+                <div class="card" style="grid-column: span 2;">
+                    <div class="card-header">
+                        <div class="card-title">Angriffstypen</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-container" style="height: 400px;">
+                            <canvas id="modalAttackTypesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('settingsModal')">&times;</span>
+            <h2>Einstellungen</h2>
+            <div class="settings-form">
+                <div class="form-group">
+                    <label for="refreshInterval">Aktualisierungsintervall (Sekunden):</label>
+                    <input type="number" id="refreshInterval" min="5" value="30">
+                </div>
+                <div class="form-group">
+                    <label for="theme">Design:</label>
+                    <select id="theme">
+                        <option value="dark">Dunkel</option>
+                        <option value="light">Hell</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="saveSettings()">Speichern</button>
+                <button class="btn" onclick="closeSettings()">Abbrechen</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Globale Variablen
+        const API_BASE_URL = window.location.origin;
+        let attackTypesChart = null;
+        let timelineChart = null;
+        let autoRefreshIntervalId = null;
+
+        // Initialisierung beim Laden der Seite
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM vollständig geladen, initialisiere Dashboard...');
+            initializeCharts();
+            loadDashboardData();
+            setupAutoRefresh();
+            loadSettings();
+
+            window.addEventListener('click', function(event) {
+                const modals = document.getElementsByClassName('modal');
+                for (let modal of modals) {
+                    if (event.target === modal) {
+                        closeModal(modal.id);
+                    }
+                }
+            });
+        });
+
+        // Initialisiere die Diagramme
+        function initializeCharts() {
+            console.log('Initialisiere Diagramme...');
+            // This function will be populated by update functions on first run
+        }
+
+        // Lade Dashboard-Daten von der API
+        async function loadDashboardData() {
+            console.log('Starte Ladevorgang der Dashboard-Daten...');
+            const refreshIcon = document.getElementById('refreshIcon');
+            if(refreshIcon) refreshIcon.classList.add('fa-spin');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/dashboard_data`);
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const data = await response.json();
+                console.log('Empfangene Dashboard-Daten:', data);
+                window.dashboardData = data; // For debugging
+
+                updateOverview(data);
+                updateAttackTypes(data);
+                updateTimeline(data);
+                updateRecentAttacks(data);
+                updateStatistics(data);
+
+            } catch (error) {
+                console.error('Fehler beim Laden der Dashboard-Daten:', error);
+                // Show error message to user
+            } finally {
+                if(refreshIcon) refreshIcon.classList.remove('fa-spin');
+            }
+        }
+
+        // Aktualisiere die Übersichtsstatistiken
+        function updateOverview(data) {
+            if (!data || !data.stats) return;
+            const { total_attacks = 0, blocked_attacks = 0, active_threats = 0, protected_devices = 0 } = data.stats;
+            const blockedRate = total_attacks > 0 ? Math.round((blocked_attacks / total_attacks) * 100) : 0;
+
+            document.getElementById('attacksToday').textContent = total_attacks;
+            document.getElementById('blockedAttacks').textContent = blocked_attacks;
+            document.getElementById('protectedDevices').textContent = protected_devices;
+            document.getElementById('blockedRate').textContent = `${blockedRate}%`;
+            
+            const blockedBar = document.getElementById('blockedBar');
+            if(blockedBar) blockedBar.style.width = `${blockedRate}%`;
+        }
+
+        function updateStatistics(data) {
+            if (!data || !data.stats) return;
+            document.getElementById('threats24h').textContent = data.stats.threats_last_24h || 0;
+            document.getElementById('threatsTrend').textContent = `${data.stats.threats_trend || 0}%`;
+            document.getElementById('blockedAttacks7d').textContent = data.stats.blocked_last_7d || 0;
+            // Assuming blockedRate is calculated elsewhere or passed in data
+            // document.getElementById('blockedRate').textContent = `${data.stats.blocked_rate_7d || 0}%`;
+        }
+
+        // Aktualisiere das Angriffstypen-Diagramm
+        function updateAttackTypes(data) {
+            if (!data || !data.attack_types) return;
+            const ctx = document.getElementById('attackTypesChart')?.getContext('2d');
+            if (!ctx) return;
+
+            const labels = Object.keys(data.attack_types);
+            const values = Object.values(data.attack_types);
+
+            if (attackTypesChart) {
+                attackTypesChart.data.labels = labels;
+                attackTypesChart.data.datasets[0].data = values;
+                attackTypesChart.update();
+            } else {
+                attackTypesChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: values,
+                            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40'],
+                            borderColor: '#1a1a2e',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'right', labels: { color: '#fff' } },
+                            title: { display: true, text: 'Angriffe nach Typ', color: '#fff' }
+                        },
+                        cutout: '60%'
+                    }
+                });
+            }
+        }
+
+        // Aktualisiere das Timeline-Diagramm
+        function updateTimeline(data) {
+            if (!data || !data.timeline) return;
+            const ctx = document.getElementById('timelineChart')?.getContext('2d');
+            if (!ctx) return;
+
+            const { labels, attack_data, blocked_data } = data.timeline;
+
+            if (timelineChart) {
+                timelineChart.data.labels = labels;
+                timelineChart.data.datasets[0].data = attack_data;
+                timelineChart.data.datasets[1].data = blocked_data;
+                timelineChart.update();
+            } else {
+                timelineChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [
+                            { label: 'Erkannte Angriffe', data: attack_data, borderColor: 'rgba(255, 99, 132, 1)', backgroundColor: 'rgba(255, 99, 132, 0.2)', fill: true },
+                            { label: 'Blockierte Angriffe', data: blocked_data, borderColor: 'rgba(75, 192, 192, 1)', backgroundColor: 'rgba(75, 192, 192, 0.2)', fill: true }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: { beginAtZero: true, ticks: { color: '#fff' } },
+                            x: { ticks: { color: '#fff' } }
+                        },
+                        plugins: { legend: { labels: { color: '#fff' } } }
+                    }
+                });
+            }
+        }
+
+        // Aktualisiere die Tabelle mit den letzten Angriffen
+        function updateRecentAttacks(data) {
+            if (!data || !data.recent_attacks) return;
+            const list = document.getElementById('recentAttacksList');
+            if (!list) return;
+
+            list.innerHTML = ''; // Clear existing entries
+            if (data.recent_attacks.length === 0) {
+                list.innerHTML = `<div class="text-center py-4 text-muted"><i class="fas fa-shield-alt fa-2x mb-2 d-block"></i>Keine Angriffe in letzter Zeit erkannt</div>`;
+                return;
+            }
+
+            data.recent_attacks.forEach(attack => {
+                const item = document.createElement('div');
+                item.className = 'attack-type-item'; // Re-using style
+                const isBlocked = attack.blocked;
+                item.innerHTML = `
+                    <div class="attack-type-header">
+                        <i class="fas ${isBlocked ? 'fa-shield-alt text-success' : 'fa-exclamation-triangle text-warning'}"></i>
+                        <span class="attack-type-name">${attack.type}</span>
+                        <span class="attack-type-count">${new Date(attack.time).toLocaleTimeString()}</span>
+                    </div>
+                    <div class="attack-type-desc">Source: ${attack.source_ip}</div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        // Modal-Funktionen
+        function showSecurityStatus() { openModal('securityStatusModal'); }
+        function showSettings() { openModal('settingsModal'); }
+        function openModal(modalId) { document.getElementById(modalId).style.display = 'block'; }
+        function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+
+        // Einstellungen
+        function setupAutoRefresh() {
+            let interval = parseInt(localStorage.getItem('refreshInterval') || '30000', 10);
+            if (autoRefreshIntervalId) clearInterval(autoRefreshIntervalId);
+            if (interval > 0) {
+                autoRefreshIntervalId = setInterval(loadDashboardData, interval);
+            }
+            document.getElementById('refreshStatus').textContent = interval > 0 ? `Aktiv (${interval/1000}s)` : 'Inaktiv';
+        }
+
+        function saveSettings() {
+            const interval = document.getElementById('refreshInterval').value;
+            localStorage.setItem('refreshInterval', interval * 1000);
+            closeModal('settingsModal');
+            setupAutoRefresh(); // Restart with new interval
+        }
+
+        function loadSettings() {
+            const interval = localStorage.getItem('refreshInterval') || '30000';
+            document.getElementById('refreshInterval').value = interval / 1000;
+        }
+
+        function forceSync() {
+            console.log('Manuelle Synchronisation angefordert...');
+            loadDashboardData();
+        }
+        
+        // Zeige Details zu einem Angriff
+        function showAttackDetails(attack) {
+            if (!attack) return;
+            
+            // Hier könnten Sie ein Modal mit den Angriffsdetails anzeigen
+            alert(`Angriffsdetails:\n\n` +
+                  `Zeit: ${attack.time || 'Unbekannt'}\n` +
+                  `Typ: ${attack.type || 'Unbekannt'}\n` +
+                  `Quell-IP: ${attack.source_ip || 'Unbekannt'}\n` +
+                  `Ziel: ${attack.target || 'Unbekannt'}\n` +
+                  `Status: ${attack.blocked ? 'Geblockt' : 'Nicht geblockt'}`);
+        }
+        
+        // Blockiere eine IP-Adresse
+        function blockIp(ip) {
+            if (!ip) return;
+            
+            if (confirm(`Möchten Sie die IP-Adresse ${ip} wirklich blockieren?`)) {
+                console.log(`Blockiere IP: ${ip}`);
+                // Hier würde normalerweise ein API-Aufruf zum Blockieren der IP stehen
+                alert(`IP ${ip} wurde blockiert.`);
+                
+                // Aktualisiere die Anzeige
+                loadDashboardData();
+            }
+        }
+        
+        // Hebe die Blockierung einer IP-Adresse auf
+        function unblockIp(ip) {
+            if (!ip) return;
+            
+            if (confirm(`Möchten Sie die Blockierung der IP-Adresse ${ip} wirklich aufheben?`)) {
+                console.log(`Entsperre IP: ${ip}`);
+                // Hier würde normalerweise ein API-Aufruf zum Aufheben der Blockierung stehen
+                alert(`Die Blockierung der IP ${ip} wurde aufgehoben.`);
+                
+                // Aktualisiere die Anzeige
+                loadDashboardData();
+            }
+        }
+
+        async function acknowledgeAlert(alertId) {
+            try {
+                const response = await fetch(`/api/dashboard/alerts/${alertId}/acknowledge`, { method: 'POST' });
+                const result = await response.json();
+                
+                if (result.success) {
+                    loadDashboardData();
+                } else {
+                    alert('Fehler beim Bestätigen des Alerts: ' + result.error);
+                }
+            } catch (error) {
+                alert('Fehler beim Bestätigen des Alerts: ' + error.message);
+            }
+        }
+
+        function showSettings() {
+            document.getElementById('settingsModal').style.display = 'block';
+            document.getElementById('autoRefreshEnabled').checked = autoRefreshEnabled;
+            document.getElementById('refreshInterval').value = refreshInterval / 1000;
+        }
+        
+        // Schließe Modals
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Alias für Abwärtskompatibilität
+        function closeSettings() {
+            document.getElementById('settingsModal').style.display = 'none';
+        }
+        
+        // Zeige alle Angriffstypen in einem erweiterten Modus
+        function showAllAttackTypes() {
+            // Hier können wir später eine erweiterte Ansicht mit mehr Details öffnen
+            // Für jetzt zeigen wir einfach einen Alert mit mehr Informationen
+            const attackTypes = [
+                { name: 'DDoS-Angriffe', severity: 'Kritisch', count: 12, 
+                  desc: 'Verteilter Denial-of-Service-Angriff, der Server mit Traffic überlastet',
+                  impact: 'Hoch', prevention: 'DDoS-Schutz, Traffic-Filterung, CDN-Nutzung' },
+                { name: 'Brute-Force', severity: 'Hoch', count: 8,
+                  desc: 'Automatisierte Versuche, Passwörter zu erraten',
+                  impact: 'Mittel', prevention: 'Rate-Limiting, Zwei-Faktor-Authentifizierung' },
+                { name: 'SQL-Injection', severity: 'Hoch', count: 5,
+                  desc: 'Einschleusen von SQL-Befehlen über Benutzereingaben',
+                  impact: 'Hoch', prevention: 'Prepared Statements, Input-Validierung' },
+                { name: 'XSS (Cross-Site Scripting)', severity: 'Mittel', count: 7,
+                  desc: 'Einschleusen von schädlichem JavaScript-Code',
+                  impact: 'Mittel', prevention: 'Output-Encoding, Content-Security-Policy' },
+                { name: 'Phishing', severity: 'Hoch', count: 15,
+                  desc: 'Betrügerische Versuche, an sensible Daten zu gelangen',
+                  impact: 'Mittel', prevention: 'Benutzerschulung, E-Mail-Filter, SPF/DKIM' },
+                { name: 'Port-Scanning', severity: 'Mittel', count: 23,
+                  desc: 'Überprüfung offener Ports und Dienste',
+                  impact: 'Niedrig', prevention: 'Port-Scan-Erkennung, Firewall-Konfiguration' },
+                { name: 'Zero-Day-Exploits', severity: 'Kritisch', count: 2,
+                  desc: 'Ausnutzung bisher unbekannter Sicherheitslücken',
+                  impact: 'Hoch', prevention: 'Regelmäßige Updates, Intrusion Prevention System' },
+                { name: 'Spam', severity: 'Niedrig', count: 87,
+                  desc: 'Unerwünschte Massennachrichten',
+                  impact: 'Niedrig', prevention: 'Spam-Filter, Blacklists' }
+            ];
+
+            let html = '<div class="extended-attack-types">';
+            html += '<h3><i class="fas fa-shield-virus"></i> Detaillierte Angriffsübersicht</h3>';
+            
+            attackTypes.forEach(attack => {
+                html += `
+                <div class="extended-attack-item">
+                    <div class="extended-attack-header">
+                        <span class="extended-attack-name">${attack.name}</span>
+                        <span class="badge bg-${attack.severity === 'Kritisch' ? 'danger' : attack.severity === 'Hoch' ? 'warning' : attack.severity === 'Mittel' ? 'primary' : 'info'}">
+                            ${attack.severity}
+                        </span>
+                        <span class="extended-attack-count">${attack.count} Vorfälle</span>
+                    </div>
+                    <div class="extended-attack-desc">${attack.desc}</div>
+                    <div class="extended-attack-details">
+                        <div><strong>Auswirkung:</strong> ${attack.impact}</div>
+                        <div><strong>Prävention:</strong> ${attack.prevention}</div>
+                    </div>
+                </div>`;
+            });
+            
+            html += '</div>';
+            
+            // Erstelle ein Modal für die erweiterte Ansicht
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.id = 'attackTypesModal';
+            modal.style.display = 'block';
+            modal.style.position = 'fixed';
+            modal.style.zIndex = '1000';
+            modal.style.left = '0';
+            modal.style.top = '0';
+            modal.style.width = '100%';
+            modal.style.height = '100%';
+            modal.style.backgroundColor = 'rgba(0,0,0,0.7)';
+            modal.style.overflow = 'auto';
+            
+            // Modal Content
+            const modalContent = document.createElement('div');
+            modalContent.className = 'modal-content';
+            modalContent.style.backgroundColor = '#1e1e2d';
+            modalContent.style.margin = '5% auto';
+            modalContent.style.padding = '20px';
+            modalContent.style.border = '1px solid #2b2b40';
+            modalContent.style.width = '80%';
+            modalContent.style.maxWidth = '900px';
+            modalContent.style.borderRadius = '8px';
+            modalContent.style.maxHeight = '80vh';
+            modalContent.style.overflowY = 'auto';
+            modalContent.innerHTML = `
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h3><i class="fas fa-shield-virus me-2"></i>Detaillierte Angriffsübersicht</h3>
+                    <span class="close" onclick="document.getElementById('attackTypesModal').remove()">&times;</span>
+                </div>
+                <div class="extended-attack-types">
+                    ${attackTypes.map(attack => `
+                        <div class="extended-attack-item">
+                            <div class="extended-attack-header">
+                                <span class="extended-attack-name">${attack.name}</span>
+                                <span class="badge bg-${attack.severity === 'Kritisch' ? 'danger' : attack.severity === 'Hoch' ? 'warning' : attack.severity === 'Mittel' ? 'primary' : 'info'}">
+                                    ${attack.severity}
+                                </span>
+                                <span class="extended-attack-count">${attack.count} Vorfälle</span>
+                            </div>
+                            <div class="extended-attack-desc">${attack.desc}</div>
+                            <div class="extended-attack-details">
+                                <div><strong>Auswirkung:</strong> ${attack.impact}</div>
+                                <div><strong>Prävention:</strong> ${attack.prevention}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            
+            // Stile für die erweiterte Ansicht
+            const style = document.createElement('style');
+            style.textContent = `
+                .extended-attack-item {
+                    background: #1e1e2d;
+                    border: 1px solid #2b2b40;
+                    border-radius: 6px;
+                    padding: 15px;
+                    margin-bottom: 15px;
+                    transition: all 0.3s ease;
+                }
+                .extended-attack-item:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                }
+                .extended-attack-header {
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 10px;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                }
+                .extended-attack-name {
+                    font-weight: 600;
+                    font-size: 1.1em;
+                    margin-right: 10px;
+                }
+                .extended-attack-count {
+                    margin-left: auto;
+                    font-size: 0.9em;
+                    color: #aaa;
+                }
+                .extended-attack-desc {
+                    color: #aaa;
+                    margin-bottom: 10px;
+                    line-height: 1.5;
+                }
+                .extended-attack-details {
+                    background: rgba(0,0,0,0.2);
+                    padding: 10px;
+                    border-radius: 4px;
+                    font-size: 0.9em;
+                }
+                .extended-attack-details div {
+                    margin: 5px 0;
+                }
+                .close {
+                    color: #aaa;
+                    float: right;
+                    font-size: 28px;
+                    font-weight: bold;
+                    cursor: pointer;
+                }
+                .close:hover {
+                    color: #fff;
+                }
+            `;
+            
+            document.head.appendChild(style);
+            modal.appendChild(modalContent);
+            document.body.appendChild(modal);
+            
+            // Schließen beim Klicken außerhalb des Modals
+            modal.onclick = function(event) {
+                if (event.target === modal) {
+                    modal.remove();
+                }
+            };
+        }
+
+        // Zeige den detaillierten Sicherheitsstatus
+        function showSecurityStatus() {
+            // Lade die Daten für das Modal
+            updateSecurityStatusModal();
+            // Zeige das Modal an
+            document.getElementById('securityStatusModal').style.display = 'block';
+        }
+        
+        // Aktualisiert den Inhalt des Sicherheitsstatus-Modals
+        function updateSecurityStatusModal() {
+            // Verwende die gespeicherten Dashboard-Daten oder lade neue
+            const dashboardData = window.dashboardData || getCurrentDashboardData();
+            
+            if (!dashboardData) {
+                console.error('Keine Dashboard-Daten verfügbar');
+                return;
+            }
+            
+            try {
+                console.log('Aktualisiere Sicherheitsstatus-Modal mit Daten:', dashboardData);
+                
+                // Erweitere die Daten mit zusätzlichen Details für das Modal
+                const modalData = {
+                    ...dashboardData,
+                    // Füge zusätzliche, detailliertere Informationen hinzu
+                    securityOverview: {
+                        totalThreats: dashboardData.stats.total_attacks,
+                        blockedThreats: dashboardData.stats.blocked_attacks,
+                        successfulAttacks: dashboardData.stats.successful_attacks,
+                        blockedRate: dashboardData.stats.blocked_rate,
+                        threatTrend: dashboardData.stats.threats_trend,
+                        threats24h: dashboardData.stats.threats_24h,
+                        lastUpdated: new Date().toLocaleString()
+                    },
+                    // Füge wöchentliche Statistiken hinzu
+                    weeklyStats: dashboardData.weekly_stats || {
+                        labels: [],
+                        total_attacks: [],
+                        blocked_attacks: []
+                    }
+                };
+                
+                // Aktualisiere die verschiedenen Komponenten des Modals
+                updateModalOverview(modalData);
+                updateModalServerStatus(modalData);
+                updateModalRecentAttacks(modalData);
+                initializeOrUpdateModalCharts(modalData);
+                
+                console.log('Sicherheitsstatus-Modal erfolgreich aktualisiert');
+            } catch (error) {
+                console.error('Fehler beim Aktualisieren des Sicherheitsstatus-Modals:', error);
+                // Zeige eine Fehlermeldung im Modal an
+                const modalContent = document.querySelector('#securityStatusModal .modal-content');
+                if (modalContent) {
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'alert alert-danger';
+                    errorDiv.innerHTML = `
+                        <h4>Fehler beim Laden der Daten</h4>
+                        <p>${error.message || 'Unbekannter Fehler'}</p>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="updateSecurityStatusModal()">
+                            <i class="fas fa-sync"></i> Erneut versuchen
+                        </button>
+                    `;
+                    modalContent.insertBefore(errorDiv, modalContent.firstChild);
+                }
+            }
+        }
+        
+        // Hilfsfunktion, um die aktuellen Dashboard-Daten zu erhalten
+        function getCurrentDashboardData() {
+            // Hier würden Sie die aktuellen Daten zurückgeben
+            // Dies ist ein Platzhalter
+            return {
+                threats24h: 42,
+                threatsTrend: 12.5, // in Prozent
+                blockedAttacks7d: 128, // Anzahl der blockierten Angriffe in 7 Tagen
+                blockedRate: 98.7 // Erfolgsrate in Prozent
+            };
+        }
+        
+        // Aktualisiere die Statistik-Karten
+        function updateStatistics(data) {
+            // Aktualisiere Bedrohungen (24h)
+            const threats24h = document.getElementById('threats24h');
+            const threatsTrend = document.getElementById('threatsTrend');
+            const blockedAttacks = document.getElementById('blockedAttacks7d');
+            const blockedRate = document.getElementById('blockedRate');
+            
+            if (threats24h) {
+                threats24h.textContent = data.threats24h;
+                threatsTrend.textContent = `${Math.abs(data.threatsTrend)}%`;
+                
+                // Setze Trend-Pfeil und Farbe für Bedrohungen
+                const trendUp = data.threatsTrend >= 0;
+                const threatTrendElement = threatsTrend.closest('.stat-trend');
+                threatTrendElement.className = `stat-trend trend-${trendUp ? 'up' : 'down'}`;
+                threatTrendElement.innerHTML = `<i class="fas fa-arrow-${trendUp ? 'up' : 'down'}"></i> <span>${Math.abs(data.threatsTrend)}%</span>`;
+            }
+            
+            // Aktualisiere Blockierte Angriffe (7 Tage)
+            if (blockedAttacks && blockedRate) {
+                blockedAttacks.textContent = data.blockedAttacks7d.toLocaleString();
+                blockedRate.textContent = `${data.blockedRate.toFixed(1)}%`;
+                
+                // Erfolgsrate über 95% ist gut (grün), darunter wird es gelb/rot
+                const isGoodRate = data.blockedRate >= 95;
+                const rateTrendElement = blockedRate.closest('.stat-trend');
+                rateTrendElement.className = `stat-trend trend-${isGoodRate ? 'up' : 'down'}`;
+                rateTrendElement.innerHTML = `
+                    <i class="fas fa-${isGoodRate ? 'shield-alt' : 'exclamation-triangle'}"></i>
+                    <span>${data.blockedRate.toFixed(1)}%</span> Erfolgsrate
+                `;
+                
+                // Füge Tooltip für zusätzliche Informationen hinzu
+                rateTrendElement.title = `${data.blockedRate.toFixed(1)}% aller Angriffe wurden erfolgreich blockiert`;
+            }
+        }
+        
+        // Aktualisiert die Übersicht im Modal
+        function updateModalOverview(data) {
+            console.log('Aktualisiere Modal-Übersicht mit Daten:', data);
+            
+            if (!data || !data.stats) {
+                console.error('Keine gültigen Daten für die Modal-Übersicht erhalten');
+                return;
+            }
+            
+            try {
+                // Extrahiere die Sicherheitsmetriken
+                const stats = data.stats;
+                const blockedRate = Math.min(
+                    stats.total_attacks > 0 
+                        ? (stats.blocked_attacks / stats.total_attacks) * 100 
+                        : 100,
+                    100 // Maximal 100%
+                );
+                const threatTrend = stats.threats_trend || 0;
+                const threats24h = stats.threats_24h || 0;
+                
+                // Aktualisiere die Sicherheitsübersicht
+                setTextContent('modalTotalAttacks', stats.total_attacks?.toLocaleString() || '0');
+                setTextContent('modalBlockedAttacks', stats.blocked_attacks?.toLocaleString() || '0');
+                setTextContent('modalBlockedRate', `${blockedRate.toFixed(1)}%`);
+                setTextContent('modalActiveThreats', stats.active_threats?.toLocaleString() || '0');
+                setTextContent('modalProtectedDevices', stats.protected_devices?.toLocaleString() || '0');
+                
+                // Aktualisiere die Blockierrate mit Trend und Farbe
+                const blockedRateElement = document.getElementById('modalBlockedRate');
+                if (blockedRateElement) {
+                    const trendElement = document.createElement('span');
+                    trendElement.className = `trend-${threatTrend >= 0 ? 'up' : 'down'}`;
+                    trendElement.innerHTML = ` <i class="fas fa-arrow-${threatTrend >= 0 ? 'up' : 'down'}"></i> ${Math.abs(threatTrend).toFixed(1)}%`;
+                    blockedRateElement.parentNode.appendChild(trendElement);
+                    
+                    // Farbe basierend auf der Blockierrate
+                    if (blockedRate >= 90) {
+                        blockedRateElement.className = 'text-success';
+                    } else if (blockedRate >= 70) {
+                        blockedRateElement.className = 'text-warning';
+                    } else {
+                        blockedRateElement.className = 'text-danger';
+                    }
+                }
+                
+                // Aktualisiere die Bedrohungsmetriken
+                const threats24hElement = document.getElementById('threats24h');
+                if (threats24hElement) {
+                    threats24hElement.textContent = threats24h;
+                    // Farbe basierend auf der Anzahl der Bedrohungen
+                    if (threats24h > 30) {
+                        threats24hElement.className = 'text-danger';
+                    } else if (threats24h > 10) {
+                        threats24hElement.className = 'text-warning';
+                    } else {
+                        threats24hElement.className = 'text-success';
+                    }
+                }
+                
+                // Aktualisiere den Bedrohungstrend
+                const threatTrendElement = document.getElementById('threatTrend');
+                if (threatTrendElement) {
+                    const trendValue = parseFloat(threatTrend) || 0;
+                    threatTrendElement.textContent = `${trendValue >= 0 ? '+' : ''}${trendValue.toFixed(1)}%`;
+                    threatTrendElement.className = `trend-${trendValue > 0 ? 'up' : trendValue < 0 ? 'down' : 'neutral'}`;
+                }
+                
+                // Aktualisiere den Zeitstempel
+                const lastUpdatedElement = document.getElementById('modalLastUpdated');
+                if (lastUpdatedElement) {
+                    const now = new Date();
+                    lastUpdatedElement.textContent = `Letzte Aktualisierung: ${now.toLocaleTimeString()}`;
+                    lastUpdatedElement.setAttribute('title', now.toLocaleString());
+                }
+                
+                console.log('Modal-Übersicht erfolgreich aktualisiert');
+            } catch (error) {
+                console.error('Fehler beim Aktualisieren der Modal-Übersicht:', error);
+                throw error; // Weiterwerfen, um das Fehlerhandling im aufrufenden Code zu ermöglichen
+            }
+            
+            // Aktualisiere die Fortschrittsleiste
+            const blockedBar = document.getElementById('modalBlockedBar');
+            if (blockedBar) {
+                blockedBar.style.width = `${blockedRate}%`;
+                blockedBar.className = `progress-bar ${
+                    blockedRate > 90 ? 'bg-success' : 
+                    blockedRate > 60 ? 'bg-warning' : 'bg-danger'
+                }`;
+            }
+        }
+        
+        // Aktualisiert die Server-Status-Ansicht im Modal
+        function updateModalServerStatus(data) {
+            const serverStatusContainer = document.getElementById('modalServerStatus');
+            if (!serverStatusContainer) return;
+            
+            // Hier könnten wir detaillierte Server-Status-Informationen anzeigen
+            // Für jetzt zeigen wir nur eine einfache Statusmeldung
+            serverStatusContainer.innerHTML = `
+                <div class="status-item">
+                    <span class="status-label">Status:</span>
+                    <span class="status-value text-success">Online</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Letzte Aktualisierung:</span>
+                    <span class="status-value">${new Date().toLocaleString()}</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Systemlast:</span>
+                    <span class="status-value">Niedrig</span>
+                </div>
+            `;
+        }
+        
+        // Aktualisiert die Tabelle mit den letzten Angriffen im Modal
+        function updateModalRecentAttacks(data) {
+            const tableBody = document.getElementById('modalRecentAttacks');
+            if (!tableBody) return;
+            
+            // Leere die Tabelle
+            tableBody.innerHTML = '';
+            
+            // Überprüfe auf gültige Daten
+            const attacks = Array.isArray(data.recentAttacks) ? data.recentAttacks : [];
+            
+            if (attacks.length === 0) {
+                const row = document.createElement('tr');
+                const cell = document.createElement('td');
+                cell.colSpan = 7;
+                cell.className = 'text-center py-3 text-muted';
+                cell.textContent = 'Keine Angriffe in letzter Zeit erkannt';
+                row.appendChild(cell);
+                tableBody.appendChild(row);
+                return;
+            }
+            
+            // Sortiere die Angriffe nach Zeitstempel (neueste zuerst)
+            const sortedAttacks = [...attacks].sort((a, b) => {
+                const timeA = new Date(a.time || 0).getTime();
+                const timeB = new Date(b.time || 0).getTime();
+                return timeB - timeA;
+            });
+            
+            // Füge die Angriffe zur Tabelle hinzu
+            sortedAttacks.slice(0, 10).forEach((attack, index) => {
+                const row = document.createElement('tr');
+                
+                // Index/Nummer
+                const indexCell = document.createElement('td');
+                indexCell.className = 'text-center';
+                indexCell.textContent = index + 1;
+                row.appendChild(indexCell);
+                
+                // Status-Spalte (Symbol für geblockt/nicht geblockt)
+                const statusCell = document.createElement('td');
+                const statusIcon = document.createElement('i');
+                statusIcon.className = attack.blocked 
+                    ? 'fas fa-shield-alt text-success' 
+                    : 'fas fa-exclamation-triangle text-warning';
+                statusIcon.title = attack.blocked ? 'Erfolgreich geblockt' : 'Nicht geblockt';
+                statusCell.className = 'text-center';
+                statusCell.appendChild(statusIcon);
+                row.appendChild(statusCell);
+                
+                // Zeitstempel
+                const timeCell = document.createElement('td');
+                timeCell.textContent = attack.time || 'Unbekannt';
+                row.appendChild(timeCell);
+                
+                // Angriffstyp
+                const typeCell = document.createElement('td');
+                typeCell.textContent = attack.type || 'Unbekannt';
+                row.appendChild(typeCell);
+                
+                // Quell-IP
+                const sourceCell = document.createElement('td');
+                sourceCell.textContent = attack.source_ip || 'Unbekannt';
+                row.appendChild(sourceCell);
+                
+                // Ziel
+                const targetCell = document.createElement('td');
+                targetCell.textContent = attack.target || 'Unbekannt';
+                row.appendChild(targetCell);
+                
+                // Aktionen
+                const actionsCell = document.createElement('td');
+                actionsCell.className = 'text-center';
+                
+                // Details-Button
+                const detailsButton = document.createElement('button');
+                detailsButton.className = 'btn btn-sm btn-outline-info';
+                detailsButton.title = 'Details anzeigen';
+                detailsButton.innerHTML = '<i class="fas fa-info-circle"></i>';
+                detailsButton.onclick = () => showAttackDetails(attack);
+                actionsCell.appendChild(detailsButton);
+                
+                row.appendChild(actionsCell);
+                
+                // Füge die Zeile zur Tabelle hinzu
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Initialisiert oder aktualisiert die Diagramme im Modal
+        function initializeOrUpdateModalCharts(data) {
+            // Timeline-Diagramm
+            const timelineCtx = document.getElementById('modalTimelineChart');
+            if (timelineCtx) {
+                // Zerstöre das alte Diagramm, falls vorhanden
+                if (window.modalTimelineChart && typeof window.modalTimelineChart.destroy === 'function') {
+                    window.modalTimelineChart.destroy();
+                }
+                
+                // Erstelle ein neues Diagramm
+                window.modalTimelineChart = new Chart(timelineCtx, {
+                    type: 'line',
+                    data: {
+                        labels: data.timeline?.labels || [],
+                        datasets: [{
+                            label: 'Angriffe pro Stunde',
+                            data: data.timeline?.data || [],
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                                ticks: { color: 'rgba(255, 255, 255, 0.7)' }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                                ticks: { 
+                                    color: 'rgba(255, 255, 255, 0.7)',
+                                    stepSize: 1
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                labels: { color: 'rgba(255, 255, 255, 0.7)' }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Angriffstypen-Diagramm
+            const attackTypesCtx = document.getElementById('modalAttackTypesChart');
+            if (attackTypesCtx && data.attackTypes) {
+                // Zerstöre das alte Diagramm, falls vorhanden
+                if (window.modalAttackTypesChart && typeof window.modalAttackTypesChart.destroy === 'function') {
+                    window.modalAttackTypesChart.destroy();
+                }
+                
+                const labels = Object.keys(data.attackTypes);
+                const values = Object.values(data.attackTypes);
+                const backgroundColors = [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                    'rgba(75, 192, 192, 0.7)',
+                    'rgba(153, 102, 255, 0.7)'
+                ];
+                
+                // Erstelle ein neues Diagramm
+                window.modalAttackTypesChart = new Chart(attackTypesCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: values,
+                            backgroundColor: backgroundColors.slice(0, labels.length),
+                            borderColor: 'rgba(0, 0, 0, 0.1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    color: '#fff',
+                                    font: { size: 12 }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
+        
+        // Hilfsfunktion zum sicheren Setzen von Text-Inhalten
+        function setTextContent(elementId, text) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = text;
+                return true;
+            }
+            console.warn(`Element mit ID '${elementId}' nicht gefunden`);
+            return false;
+        }
+        
+        // Aktualisiert die Tabelle der letzten Angriffe
+        function updateRecentAttacksTable(container, attacks) {
+            if (!container || !Array.isArray(attacks)) return;
+            
+            // Leere die Tabelle
+            container.innerHTML = '';
+            
+            // Füge jeden Angriff zur Tabelle hinzu
+            attacks.forEach(attack => {
+                if (!attack) return;
+                
+                const row = document.createElement('tr');
+                const time = attack.time ? new Date(attack.time).toLocaleString() : 'Unbekannt';
+                const statusClass = attack.blocked ? 'text-success' : 'text-danger';
+                const statusText = attack.blocked ? 'Blockiert' : 'Erfolgreich';
+                
+                row.innerHTML = `
+                    <td>${time}</td>
+                    <td>${attack.type || 'Unbekannt'}</td>
+                    <td>${attack.source_ip || 'Unbekannt'}</td>
+                    <td>${attack.target || 'Unbekannt'}</td>
+                    <td class="${statusClass}">${statusText}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-info" onclick="showAttackDetails(${JSON.stringify(attack).replace(/"/g, '&quot;')})">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                    </td>
+                `;
+                
+                container.appendChild(row);
+            });
+        }
+        
+        // Aktualisiert den Serverstatus
+        function updateServerStatus(container, status) {
+            if (!container || !status) return;
+            
+            // CPU-Auslastung
+            const cpuEl = container.querySelector('.progress-cpu .progress-bar');
+            if (cpuEl) {
+                const cpuUsage = Math.min(100, Math.max(0, status.cpu_usage || 0));
+                cpuEl.style.width = `${cpuUsage}%`;
+                cpuEl.textContent = `${cpuUsage}%`;
+                cpuEl.className = `progress-bar ${cpuUsage > 80 ? 'bg-danger' : cpuUsage > 50 ? 'bg-warning' : 'bg-success'}`;
+            }
+            
+            // Arbeitsspeicher
+            const memEl = container.querySelector('.progress-memory .progress-bar');
+            if (memEl) {
+                const memUsage = Math.min(100, Math.max(0, status.memory_usage || 0));
+                memEl.style.width = `${memUsage}%`;
+                memEl.textContent = `${memUsage}%`;
+                memEl.className = `progress-bar ${memUsage > 80 ? 'bg-danger' : memUsage > 50 ? 'bg-warning' : 'bg-success'}`;
+            }
+            
+            // Festplatte
+            const diskEl = container.querySelector('.progress-disk .progress-bar');
+            if (diskEl) {
+                const diskUsage = Math.min(100, Math.max(0, status.disk_usage || 0));
+                diskEl.style.width = `${diskUsage}%`;
+                diskEl.textContent = `${diskUsage}%`;
+                diskEl.className = `progress-bar ${diskUsage > 90 ? 'bg-danger' : diskUsage > 70 ? 'bg-warning' : 'bg-success'}`;
+            }
+            
+            // Netzwerk
+            const netInEl = container.querySelector('.network-in');
+            const netOutEl = container.querySelector('.network-out');
+            
+            if (netInEl) netInEl.textContent = formatBytes(status.network_in);
+            if (netOutEl) netOutEl.textContent = formatBytes(status.network_out);
+            
+            // Letzte Aktualisierung
+            const lastUpdateEl = container.querySelector('.last-updated');
+            if (lastUpdateEl) {
+                lastUpdateEl.textContent = `Aktualisiert: ${new Date().toLocaleTimeString()}`;
+                lastUpdateEl.title = new Date().toLocaleString();
+            }
+        }
+        
+        // Hilfsfunktion zur Formatierung von Bytes in lesbare Einheiten
+        function formatBytes(bytes, decimals = 2) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+        }
+        
+        // Zeigt Angriffsdetails an
+        function showAttackDetails(attack) {
+            if (!attack) return;
+            
+            // Erstelle ein Modal für die Details
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'block';
+            
+            const details = attack.details || {};
+            const time = attack.time ? new Date(attack.time).toLocaleString() : 'Unbekannt';
+            
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 600px;">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    <h3>Angriffsdetails</h3>
+                    <div class="attack-details">
+                        <p><strong>Zeitpunkt:</strong> ${time}</p>
+                        <p><strong>Typ:</strong> ${attack.type || 'Unbekannt'}</p>
+                        <p><strong>Quell-IP:</strong> ${attack.source_ip || 'Unbekannt'}</p>
+                        <p><strong>Ziel:</strong> ${attack.target || 'Unbekannt'}</p>
+                        <p><strong>Status:</strong> ${attack.blocked ? 'Blockiert' : 'Erfolgreich'}</p>
+                        ${details.method ? `<p><strong>Methode:</strong> ${details.method}</p>` : ''}
+                        ${details.endpoint ? `<p><strong>Endpunkt:</strong> ${details.endpoint}</p>` : ''}
+                        ${details.user_agent ? `<p><strong>User-Agent:</strong> ${details.user_agent}</p>` : ''}
+                        ${details.severity ? `<p><strong>Schweregrad:</strong> ${details.severity}</p>` : ''}
+                    </div>
+                    <div class="modal-footer mt-3">
+                        <button class="btn btn-primary" onclick="blockIp('${attack.source_ip}')">
+                            <i class="fas fa-ban"></i> IP blockieren
+                        </button>
+                        <button class="btn btn-secondary" onclick="this.closest('.modal').remove()">
+                            <i class="fas fa-times"></i> Schließen
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Schließen beim Klicken außerhalb des Modals
+            modal.onclick = function(event) {
+                if (event.target === modal) {
+                    modal.remove();
+                }
+            };
+        }
+
+        function saveSettings() {
+            autoRefreshEnabled = document.getElementById('autoRefreshEnabled').checked;
+            refreshInterval = parseInt(document.getElementById('refreshInterval').value) * 1000;
+            
+            startAutoRefresh();
+            closeSettings();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('settingsModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

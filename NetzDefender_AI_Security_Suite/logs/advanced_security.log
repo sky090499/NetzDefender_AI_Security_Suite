@@ -1,0 +1,24 @@
+2025-08-24 10:00:13,423 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:00:13,444 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 10:00:13,444 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 10:00:13,446 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:00:16,412 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:00:16,423 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:00:16,426 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:00:52,491 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:00:52] "[33mGET / HTTP/1.1[0m" 404 -
+2025-08-24 10:00:52,651 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:00:52] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-08-24 10:01:17,162 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:01:17] "[33mGET / HTTP/1.1[0m" 404 -
+2025-08-24 10:01:23,391 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:01:23] "GET /api/security/status HTTP/1.1" 200 -
+2025-08-24 10:01:33,035 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:01:33] "[33mGET / HTTP/1.1[0m" 404 -
+2025-08-24 10:01:42,589 - behavioral_analysis - ERROR - Fehler bei der Verhaltensanalyse: This StandardScaler instance is not fitted yet. Call 'fit' with appropriate arguments before using this estimator.
+2025-08-24 10:01:42,590 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:01:42] "POST /api/security/analyze/behavior HTTP/1.1" 200 -
+2025-08-24 10:10:10,259 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\scripts\\train_behavioral_model.py', reloading
+2025-08-24 10:10:10,739 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:10:13,844 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:10:13,855 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:10:13,858 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:16:23,787 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\api\\advanced_security_api.py', reloading
+2025-08-24 10:16:24,239 - werkzeug - INFO -  * Restarting with stat

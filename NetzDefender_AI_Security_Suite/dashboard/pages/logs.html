@@ -1,0 +1,120 @@
+<div class="space-y-6">
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-semibold">Systemprotokolle</h2>
+        <div class="flex items-center space-x-3">
+            <div class="relative">
+                <i data-lucide="filter" class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400"></i>
+                <select class="pl-10 pr-8 py-2 bg-gray-800 border border-gray-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                    <option>Alle Protokolle</option>
+                    <option>System</option>
+                    <option>Sicherheit</option>
+                    <option>Anwendung</option>
+                    <option>Firewall</option>
+                </select>
+            </div>
+            <button class="px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white rounded-lg flex items-center gap-2">
+                <i data-lucide="download" class="h-4 w-4"></i>
+                Exportieren
+            </button>
+        </div>
+    </div>
+
+    <div class="bg-gray-800 rounded-2xl border border-gray-700/50 overflow-hidden">
+        <div class="p-4 border-b border-gray-700/50 bg-gray-800/50">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex-1 max-w-md">
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400"></i>
+                        <input type="text" placeholder="Protokolle durchsuchen..." class="w-full pl-10 pr-4 py-2 bg-gray-700/50 border border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="relative">
+                        <i data-lucide="calendar" class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400"></i>
+                        <select class="pl-10 pr-8 py-2 bg-gray-700/50 border border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent">
+                            <option>Letzte 24 Stunden</option>
+                            <option>Letzte Stunde</option>
+                            <option>Letzte Woche</option>
+                            <option>Benutzerdefiniert</option>
+                        </select>
+                    </div>
+                    <button class="p-2 hover:bg-gray-700/50 rounded-lg">
+                        <i data-lucide="filter" class="h-5 w-5 text-gray-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="divide-y divide-gray-700/50 max-h-[calc(100vh-300px)] overflow-y-auto">
+            <!-- Log Entry Template -->
+            <div class="p-4 hover:bg-gray-700/30 transition-colors">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start space-x-3">
+                        <div class="mt-1">
+                            <div class="h-2.5 w-2.5 rounded-full bg-red-500"></div>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-medium">Kritischer Systemfehler</span>
+                                <span class="text-xs px-2 py-0.5 bg-red-500/20 text-red-300 rounded-full">Kritisch</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mt-1">Kernel-Panic in Modul netfilter (Zeile 245)</p>
+                            <div class="flex items-center mt-2 text-xs text-gray-500">
+                                <span>vor 5 Minuten</span>
+                                <span class="mx-2">•</span>
+                                <span>Quelle: kernel</span>
+                                <span class="mx-2">•</span>
+                                <span>Prozess-ID: 1234</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="text-gray-400 hover:text-white">
+                        <i data-lucide="more-vertical" class="h-4 w-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- More log entries would be dynamically inserted here -->
+            
+            <!-- Example of a warning log entry -->
+            <div class="p-4 hover:bg-gray-700/30 transition-colors">
+                <div class="flex items-start justify-between">
+                    <div class="flex items-start space-x-3">
+                        <div class="mt-1">
+                            <div class="h-2.5 w-2.5 rounded-full bg-yellow-500"></div>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2">
+                                <span class="font-medium">Hohe CPU-Auslastung</span>
+                                <span class="text-xs px-2 py-0.5 bg-yellow-500/20 text-yellow-300 rounded-full">Warnung</span>
+                            </div>
+                            <p class="text-sm text-gray-400 mt-1">CPU-Auslastung liegt bei 95% für mehr als 5 Minuten</p>
+                            <div class="flex items-center mt-2 text-xs text-gray-500">
+                                <span>vor 12 Minuten</span>
+                                <span class="mx-2">•</span>
+                                <span>Quelle: system-monitor</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="text-gray-400 hover:text-white">
+                        <i data-lucide="more-vertical" class="h-4 w-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="p-4 border-t border-gray-700/50 flex justify-between items-center text-sm">
+            <div class="text-gray-400">Zeigt 1 bis 10 von 247 Einträgen</div>
+            <div class="flex items-center space-x-2">
+                <button class="p-2 rounded-lg hover:bg-gray-700/50 disabled:opacity-50" disabled>
+                    <i data-lucide="chevron-left" class="h-4 w-4"></i>
+                </button>
+                <span class="px-3 py-1 bg-teal-600 text-white rounded-lg">1</span>
+                <button class="p-2 rounded-lg hover:bg-gray-700/50">
+                    <i data-lucide="chevron-right" class="h-4 w-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

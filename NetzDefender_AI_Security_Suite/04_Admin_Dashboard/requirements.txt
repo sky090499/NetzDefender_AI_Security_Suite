@@ -1,0 +1,27 @@
+# 🛡️ NetzDefender AI - Admin Dashboard Abhängigkeiten
+# Python-Pakete für das Admin-Dashboard
+
+# Web-Framework
+Flask==2.3.3
+Flask-CORS==4.0.0
+python-dotenv==1.0.0
+
+# HTTP-Anfragen
+requests==2.31.0
+
+# Systemüberwachung
+psutil==5.9.5
+
+# Entwicklung
+pytest==7.4.0
+pytest-cov==4.1.0
+black==23.7.0
+flake8==6.1.0
+
+# Dokumentation
+Sphinx==7.1.2
+sphinx-rtd-theme==1.3.0
+
+# Sicherheit
+pyOpenSSL==23.2.0
+cryptography==41.0.3

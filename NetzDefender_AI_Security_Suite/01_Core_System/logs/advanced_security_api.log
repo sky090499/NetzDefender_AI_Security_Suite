@@ -1,0 +1,405 @@
+2025-08-24 10:17:10,630 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:17:10,674 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:17:10,710 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:17:10,714 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:17:10,714 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:17:10,732 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 10:17:10,732 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 10:17:10,735 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:17:13,479 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:17:13,523 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:17:13,561 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:17:13,564 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:17:13,564 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:17:13,576 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:17:13,579 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:17:37,580 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:17:37] "[31m[1mPOST /api/security/analyze/behavior HTTP/1.1[0m" 400 -
+2025-08-24 10:17:51,136 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\test_behavioral_analysis.py', reloading
+2025-08-24 10:17:51,599 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:17:54,785 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:17:54,826 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:17:54,861 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:17:54,865 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:17:54,865 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:17:54,876 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:17:54,879 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:18:25,893 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:18:25] "POST /api/security/analyze/behavior HTTP/1.1" 200 -
+2025-08-24 10:19:00,768 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\test_anomaly_detection.py', reloading
+2025-08-24 10:19:01,420 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:19:04,299 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:19:04,344 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:19:04,380 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:19:04,384 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:19:04,384 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:19:04,397 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:19:04,400 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:19:53,021 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:19:53] "POST /api/security/analyze/behavior HTTP/1.1" 200 -
+2025-08-24 10:19:55,070 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:19:55] "POST /api/security/analyze/behavior HTTP/1.1" 200 -
+2025-08-24 10:20:14,385 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\run_advanced_security.py', reloading
+2025-08-24 10:20:14,797 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:20:17,543 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:20:17,589 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:20:17,624 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:20:17,628 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:20:17,628 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:20:17,639 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:20:17,642 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:22:59,601 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:22:59,645 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:22:59,686 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:22:59,692 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:22:59,692 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:22:59,713 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 10:22:59,713 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 10:22:59,716 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:23:02,570 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:23:02,615 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:23:02,651 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:23:02,654 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:23:02,655 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:23:02,665 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:23:02,669 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:25:00,756 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:25:00] "POST /api/security/analyze/behavior HTTP/1.1" 200 -
+2025-08-24 10:25:02,807 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:25:02] "POST /api/security/analyze/behavior HTTP/1.1" 200 -
+2025-08-24 10:28:37,448 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:28:37] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 10:28:39,784 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:28:39] "[33mGET /api/security/sandbox/status HTTP/1.1[0m" 404 -
+2025-08-24 10:31:34,461 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 10:31:34,928 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:31:37,597 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:31:37,642 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:31:37,678 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:31:37,681 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:31:37,681 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:31:37,692 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:31:37,695 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:35:10,413 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:35:10,458 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:35:10,494 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:35:10,498 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:35:10,499 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:35:10,517 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 10:35:10,517 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 10:35:10,520 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:35:13,276 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:35:13,320 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:35:13,356 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:35:13,360 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:35:13,360 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:35:13,371 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:35:13,374 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:36:14,288 - advanced_security_api - ERROR - Fehler bei der Sandbox-Analyse: 'SandboxAnalyzer' object has no attribute '_execute_analysis'
+2025-08-24 10:36:14,289 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:36:14] "[35m[1mPOST /api/security/sandbox/analyze HTTP/1.1[0m" 500 -
+2025-08-24 10:36:16,652 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:36:16] "[33mGET /api/security/sandbox/status HTTP/1.1[0m" 404 -
+2025-08-24 10:37:23,145 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 10:37:23,601 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:37:26,306 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:37:26,351 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:37:26,388 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:37:26,391 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:37:26,391 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:37:26,402 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:37:26,405 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:40:54,352 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:40:54,397 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:40:54,432 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:40:54,436 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:40:54,436 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:40:54,453 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 10:40:54,453 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 10:40:54,456 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:40:57,206 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:40:57,251 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:40:57,286 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:40:57,289 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:40:57,289 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:40:57,301 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:40:57,304 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:42:33,419 - advanced_security_api - ERROR - Fehler bei der Sandbox-Analyse: 'SandboxAnalyzer' object has no attribute '_analyze_behavior'
+2025-08-24 10:42:33,420 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:42:33] "[35m[1mPOST /api/security/sandbox/analyze HTTP/1.1[0m" 500 -
+2025-08-24 10:42:33,656 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\uploads\\test_script.py', reloading
+2025-08-24 10:42:34,044 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:42:36,812 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:42:36,856 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:42:36,892 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:42:36,896 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:42:36,896 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:42:36,907 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:42:36,910 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:42:36,931 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:42:36] "[33mGET /api/security/sandbox/status HTTP/1.1[0m" 404 -
+2025-08-24 10:43:24,559 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 10:43:24,942 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:43:27,725 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:43:27,770 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:43:27,807 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:43:27,810 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:43:27,810 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:43:27,823 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:43:27,826 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:44:29,579 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:44:29,623 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:44:29,659 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:44:29,662 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:44:29,662 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:44:29,680 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 10:44:29,680 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 10:44:29,683 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:44:32,322 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:44:32,367 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:44:32,403 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:44:32,407 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:44:32,407 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:44:32,419 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:44:32,422 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:46:01,644 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\uploads\\test_script.py', reloading
+2025-08-24 10:46:02,058 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:46:04,942 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:46:04,987 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:46:05,024 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:46:05,028 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:46:05,028 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:46:05,040 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:46:05,043 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:46:05,077 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:46:05] "[33mGET /api/security/sandbox/status HTTP/1.1[0m" 404 -
+2025-08-24 10:46:34,895 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:46:34] "GET /api/security/status HTTP/1.1" 200 -
+2025-08-24 10:47:11,174 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:47:11] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 10:47:50,486 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:47:50] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 10:49:06,599 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 10:49:07,235 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:49:09,918 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:49:09,968 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:49:10,003 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:49:10,007 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:49:10,007 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:49:10,018 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:49:10,021 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:51:24,121 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:51:24,166 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:51:24,201 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:51:24,204 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:51:24,205 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:51:24,224 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 10:51:24,224 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 10:51:24,227 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:51:27,201 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:51:27,248 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:51:27,287 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:51:27,291 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:51:27,291 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:51:27,304 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:51:27,307 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:52:27,649 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:52:27] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 10:53:09,797 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 10:53:10,235 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:53:13,102 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:53:13,147 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:53:13,185 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:53:13,188 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:53:13,189 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:53:13,201 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:53:13,204 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:54:11,816 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:54:11,860 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:54:11,895 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:54:11,900 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:54:11,900 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:54:11,917 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 10:54:11,918 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 10:54:11,920 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:54:14,671 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:54:14,728 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:54:14,767 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:54:14,771 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:54:14,771 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:54:14,785 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:54:14,788 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:54:31,792 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:54:31] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 10:54:52,331 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 10:54:52,806 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:54:55,462 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:54:55,508 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:54:55,546 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:54:55,549 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:54:55,549 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:54:55,561 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:54:55,565 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:55:26,331 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:55:26,375 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:55:26,411 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:55:26,414 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:55:26,414 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:55:26,432 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 10:55:26,433 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 10:55:26,435 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:55:29,300 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:55:29,345 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:55:29,381 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:55:29,384 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:55:29,384 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:55:29,396 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:55:29,399 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 10:55:39,531 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 10:55:39] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 10:55:51,724 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 10:55:52,228 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 10:55:55,122 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 10:55:55,163 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:55:55,199 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 10:55:55,203 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 10:55:55,203 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 10:55:55,216 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 10:55:55,219 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:00:37,182 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:00:37,227 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:00:37,262 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:00:37,266 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:00:37,266 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:00:37,285 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 11:00:37,285 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 11:00:37,287 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 11:00:39,969 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:00:40,014 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:00:40,050 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:00:40,054 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:00:40,054 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:00:40,066 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 11:00:40,070 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:01:16,841 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 11:01:16] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 11:02:06,350 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 11:02:06,737 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 11:02:09,553 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:02:09,598 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:02:09,634 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:02:09,637 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:02:09,638 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:02:09,649 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 11:02:09,652 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:03:07,148 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:03:07,192 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:03:07,228 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:03:07,232 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:03:07,232 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:03:07,250 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 11:03:07,251 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 11:03:07,253 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 11:03:09,982 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:03:10,031 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:03:10,073 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:03:10,076 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:03:10,077 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:03:10,095 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 11:03:10,099 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:03:20,758 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 11:03:20] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 11:03:39,517 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 11:03:39,928 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 11:03:42,727 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:03:42,772 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:03:42,809 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:03:42,812 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:03:42,813 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:03:42,824 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 11:03:42,827 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:04:18,630 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:04:18,676 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:04:18,712 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:04:18,716 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:04:18,716 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:04:18,734 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 11:04:18,734 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 11:04:18,737 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 11:04:21,547 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:04:21,593 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:04:21,632 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:04:21,636 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:04:21,636 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:04:21,647 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 11:04:21,650 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:04:45,243 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 11:04:45] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 11:04:59,188 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 11:04:59,629 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 11:05:02,452 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:05:02,498 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:05:02,534 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:05:02,537 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:05:02,537 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:05:02,548 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 11:05:02,551 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:06:28,214 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:06:28,258 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:06:28,294 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:06:28,298 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:06:28,298 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:06:28,317 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 11:06:28,317 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 11:06:28,319 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 11:06:31,106 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:06:31,151 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:06:31,186 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:06:31,190 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:06:31,190 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:06:31,201 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 11:06:31,204 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:07:27,780 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 11:07:27] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -
+2025-08-24 11:07:54,350 - werkzeug - INFO -  * Detected change in 'C:\\Users\\lautc\\OneDrive\\Desktop\\Projekt Ki\\Server fertig\\NetzDefender_AI_Security_Suite\\01_Core_System\\core\\sandbox.py', reloading
+2025-08-24 11:07:54,748 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 11:07:57,541 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:07:57,585 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:07:57,621 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:07:57,625 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:07:57,625 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:07:57,636 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 11:07:57,639 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:09:23,982 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:09:24,027 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:09:24,063 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:09:24,066 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:09:24,066 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:09:24,084 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5005
+ * Running on http://192.168.2.191:5005
+2025-08-24 11:09:24,084 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-08-24 11:09:24,087 - werkzeug - INFO -  * Restarting with stat
+2025-08-24 11:09:26,823 - advanced_security - INFO - Initialisiere Advanced Security API...
+2025-08-24 11:09:26,924 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:09:26,972 - behavioral_analysis - INFO - Geladenes Modell für Verhaltensanalyse
+2025-08-24 11:09:26,978 - advanced_security - INFO - Starte API auf 0.0.0.0:5005
+2025-08-24 11:09:26,978 - advanced_security_api - INFO - Starte Advanced Security API auf 0.0.0.0:5005
+2025-08-24 11:09:26,999 - werkzeug - WARNING -  * Debugger is active!
+2025-08-24 11:09:27,002 - werkzeug - INFO -  * Debugger PIN: 314-482-170
+2025-08-24 11:09:32,241 - sandbox - INFO - Analyseergebnis: Score=60, Suspicious=True
+2025-08-24 11:09:32,243 - werkzeug - INFO - 127.0.0.1 - - [24/Aug/2025 11:09:32] "POST /api/security/sandbox/analyze HTTP/1.1" 200 -

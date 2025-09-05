@@ -1,0 +1,41 @@
+{
+  "name": "Device",
+  "type": "object",
+  "properties": {
+    "ip_address": {
+      "type": "string"
+    },
+    "mac_address": {
+      "type": "string"
+    },
+    "hostname": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Online",
+        "Offline"
+      ]
+    },
+    "open_ports": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "traffic_in": {
+      "type": "number",
+      "description": "Eingehender Traffic in MB"
+    },
+    "traffic_out": {
+      "type": "number",
+      "description": "Ausgehender Traffic in MB"
+    }
+  },
+  "required": [
+    "ip_address",
+    "hostname",
+    "status"
+  ]
+}

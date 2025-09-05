@@ -1,0 +1,80 @@
+NetzDefender_AI_Security_Suite/
+├── README.md                           # Haupt-Dokumentation
+├── 📁 01_Core_System/                  # Original Kern-System
+│   ├── main.py                         # Hauptanwendung
+│   ├── requirements.txt                # Python-Abhängigkeiten
+│   ├── Dockerfile                      # Container-Deployment
+│   ├── config/settings.py              # Basis-Konfiguration
+│   ├── core/                          # KI-Kern-Module
+│   │   ├── detection.py               # Angriffserkennung
+│   │   ├── network_monitor.py         # Netzwerk-Überwachung
+│   │   ├── alert_system.py            # Benachrichtigungen
+│   │   └── database.py                # Datenbank-Verwaltung
+│   ├── api/                           # REST API
+│   │   ├── security_api.py            # Sicherheits-Endpunkte
+│   │   └── server.py                  # API-Server
+│   ├── app_interface/                 # Benutzeroberfläche
+│   │   ├── ai_assistant.py            # KI-Assistent
+│   │   ├── app_api.py                 # App-Backend
+│   │   └── templates/dashboard.html   # Web-Dashboard
+│   ├── utils/                         # Hilfsfunktionen
+│   │   ├── logger.py                  # Logging-System
+│   │   └── helpers.py                 # Allgemeine Helfer
+│   ├── data/security.db               # Sicherheitsdatenbank
+│   ├── logs/                          # Log-Dateien
+│   └── blacklist.txt                  # IP-Blacklist
+│
+├── 📁 02_Commercial_Editions/          # Kommerzielle Versionen
+│   ├── HOME/                          # HOME Edition (29€/Jahr)
+│   │   ├── config/settings.py         # HOME-Konfiguration
+│   │   └── install_home.bat           # HOME-Installation
+│   ├── BUSINESS/                      # BUSINESS Edition (199€/Monat)
+│   │   └── config/settings.py         # BUSINESS-Konfiguration
+│   └── ENTERPRISE/                    # ENTERPRISE Edition (1.999€/Monat)
+│       ├── config/settings.py         # ENTERPRISE-Konfiguration
+│       └── core/                      # Enterprise-Features
+│           ├── vpn_manager.py         # VPN-Server
+│           └── backup_manager.py      # Backup-System
+│
+├── 📁 03_Multi_Server_AI/              # Multi-Server KI-System
+│   ├── server_manager.py              # Server-Verwaltung
+│   ├── live_server_enhanced.py        # Live-Server (Produktion)
+│   ├── training_server_enhanced.py    # Training-Server (KI-Lernen)
+│   ├── intelligent_data_filter.py     # Intelligenter Datenfilter
+│   └── model_sync_manager.py          # Modell-Synchronisation
+│
+├── 📁 04_Admin_Dashboard/              # Zentrale Verwaltung
+│   ├── admin_dashboard_api.py          # Dashboard-Backend
+│   └── templates/                     # Dashboard-Templates
+│       └── admin_dashboard.html       # Admin-Interface
+│
+├── 📁 05_Desktop_Apps/                 # Desktop-Anwendungen
+│   └── Core_Desktop_App/              # Haupt-Desktop-App
+│       ├── main.js                    # Electron-Hauptdatei
+│       ├── package.json               # Node.js-Abhängigkeiten
+│       ├── build.bat                  # Build-Skript
+│       └── install.bat                # Installations-Skript
+│
+├── 📁 06_Licensing_System/             # Lizenz-Management
+│   └── license_manager.py             # Lizenz-Verwaltung
+│
+├── 📁 07_Documentation/                # Dokumentation
+│   └── System_Overview.md             # System-Übersicht
+│
+├── 📁 08_Installation/                 # Installations-Skripte
+│   ├── START_NETZDEFENDER_ORGANIZED.bat # Haupt-Starter (Neu)
+│   ├── NetzDefender_Launcher.py       # Python-Launcher
+│   ├── Quick_Install.bat              # Schnell-Installation
+│   └── START_NETZDEFENDER.bat         # Original-Starter
+│
+├── 📁 09_Configuration/                # Konfigurationsdateien
+│   ├── README.md                      # Konfigurations-Übersicht
+│   ├── core_config.py                 # Basis-Konfiguration
+│   ├── home_config.py                 # HOME-Konfiguration
+│   ├── business_config.py             # BUSINESS-Konfiguration
+│   └── enterprise_config.py           # ENTERPRISE-Konfiguration
+│
+└── 📁 10_Resources/                    # Ressourcen & Assets
+    └── project_structure.txt          # Diese Datei
+
+TOTAL: 10 Hauptordner, 35+ Dateien, vollständig organisiert

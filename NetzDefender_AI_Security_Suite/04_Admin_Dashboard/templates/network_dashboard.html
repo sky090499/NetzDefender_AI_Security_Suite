@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetzDefender AI - Netzwerk-Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .dashboard-card { transition: all 0.3s ease; }
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .nav-tab { transition: all 0.2s ease; }
+        .nav-tab.active {
+            border-bottom: 2px solid #4f46e5;
+            color: #4f46e5;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-indigo-600 text-white shadow-md">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <div class="flex items-center">
+                    <a href="/" class="mr-6">
+                        <i class="fas fa-arrow-left text-white mr-2"></i>
+                    </a>
+                    <i class="fas fa-network-wired text-2xl mr-3"></i>
+                    <h1 class="text-2xl font-bold">NetzDefender AI - Netzwerk-Dashboard</h1>
+                </div>
+                <div class="text-sm bg-indigo-700 px-3 py-1 rounded-full">
+                    <i class="fas fa-sync-alt mr-1"></i>
+                    <span id="last-updated">Lädt...</span>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <nav class="bg-indigo-700">
+                <div class="container mx-auto px-4">
+                    <div class="flex space-x-6">
+                        <a href="#overview" class="nav-tab active py-3 px-1 text-white hover:text-indigo-200" data-tab="overview">
+                            <i class="fas fa-tachometer-alt mr-2"></i>Übersicht
+                        </a>
+                        <a href="#vlans" class="nav-tab py-3 px-1 text-white hover:text-indigo-200" data-tab="vlans">
+                            <i class="fas fa-sitemap mr-2"></i>VLANs
+                        </a>
+                        <a href="#zones" class="nav-tab py-3 px-1 text-white hover:text-indigo-200" data-tab="zones">
+                            <i class="fas fa-project-diagram mr-2"></i>Netzwerkzonen
+                        </a>
+                        <a href="#firewall" class="nav-tab py-3 px-1 text-white hover:text-indigo-200" data-tab="firewall">
+                            <i class="fas fa-shield-alt mr-2"></i>Firewall
+                        </a>
+                        <a href="#nac" class="nav-tab py-3 px-1 text-white hover:text-indigo-200" data-tab="nac">
+                            <i class="fas fa-user-shield mr-2"></i>NAC
+                        </a>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Hauptinhalt -->
+        <main class="flex-1 container mx-auto px-4 py-6">
+            <!-- Übersichts-Tab -->
+            <div id="overview-tab" class="tab-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                    <!-- Netzwerkstatus -->
+                    <div class="lg:col-span-2 bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold text-gray-800 mb-4">Netzwerkstatus</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="dashboard-card bg-gray-50 p-4 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
+                                        <i class="fas fa-network-wired text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500">Aktive Schnittstellen</p>
+                                        <h3 class="text-2xl font-bold text-gray-800" id="active-interfaces">0</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-card bg-gray-50 p-4 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="p-3 rounded-full bg-green-100 text-green-600 mr-4">
+                                        <i class="fas fa-plug text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500">Aktive Verbindungen</p>
+                                        <h3 class="text-2xl font-bold text-gray-800" id="active-connections">0</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-card bg-gray-50 p-4 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="p-3 rounded-full bg-purple-100 text-purple-600 mr-4">
+                                        <i class="fas fa-shield-alt text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500">Aktive Firewall-Regeln</p>
+                                        <h3 class="text-2xl font-bold text-gray-800" id="active-rules">0</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="dashboard-card bg-gray-50 p-4 rounded-lg">
+                                <div class="flex items-center">
+                                    <div class="p-3 rounded-full bg-yellow-100 text-yellow-600 mr-4">
+                                        <i class="fas fa-user-shield text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-500">Authentifizierte Geräte</p>
+                                        <h3 class="text-2xl font-bold text-gray-800" id="authenticated-devices">0</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Letzte Ereignisse -->
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-200">
+                            <h2 class="text-lg font-semibold text-gray-800">Letzte Netzwerkereignisse</h2>
+                        </div>
+                        <div id="network-events" class="divide-y divide-gray-200 max-h-96 overflow-y-auto">
+                            <div class="p-4 text-center text-gray-500">
+                                Lade Ereignisse...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Netzwerkdiagramme -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Traffic-Diagramm -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold text-gray-800 mb-4">Netzwerkverkehr</h2>
+                        <div class="h-64">
+                            <canvas id="trafficChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Verbindungen nach Typ -->
+                    <div class="bg-white rounded-lg shadow p-6">
+                        <h2 class="text-lg font-semibold text-gray-800 mb-4">Verbindungen nach Typ</h2>
+                        <div class="h-64 flex items-center justify-center">
+                            <canvas id="connectionsChart" class="max-w-xs"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VLANs Tab -->
+            <div id="vlans-tab" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow overflow-hidden mb-8">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h2 class="text-lg font-semibold text-gray-800">VLAN-Verwaltung</h2>
+                        <button id="add-vlan-btn" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i class="fas fa-plus mr-2"></i>Neues VLAN
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">VLAN ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">IP-Bereich</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vlans-list" class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td colspan="5" class="px-6 py-4 text-center text-gray-500">Lade VLANs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Netzwerkzonen Tab -->
+            <div id="zones-tab" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow overflow-hidden mb-8">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h2 class="text-lg font-semibold text-gray-800">Netzwerkzonen</h2>
+                        <button id="add-zone-btn" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i class="fas fa-plus mr-2"></i>Neue Zone
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">IP-Bereich</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">VLAN</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody id="zones-list" class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td colspan="5" class="px-6 py-4 text-center text-gray-500">Lade Netzwerkzonen...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Firewall Tab -->
+            <div id="firewall-tab" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow overflow-hidden mb-8">
+                    <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                        <h2 class="text-lg font-semibold text-gray-800">Firewall-Regeln</h2>
+                        <button id="add-rule-btn" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            <i class="fas fa-plus mr-2"></i>Neue Regel
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quelle</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ziel</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Protokoll</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ports</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aktion</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aktiv</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody id="firewall-rules-list" class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td colspan="8" class="px-6 py-4 text-center text-gray-500">Lade Firewall-Regeln...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- NAC Tab -->
+            <div id="nac-tab" class="tab-content hidden">
+                <div class="bg-white rounded-lg shadow overflow-hidden mb-8">
+                    <div class="px-6 py-4 border-b border-gray-200">
+                        <h2 class="text-lg font-semibold text-gray-800">Network Access Control (NAC)</h2>
+                        <p class="text-sm text-gray-500 mt-1">Verwaltung authentifizierter Netzwerkgeräte</p>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">MAC-Adresse</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Benutzer</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">VLAN</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Authentifizierung</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Letzte Aktivität</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody id="nac-devices-list" class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td colspan="6" class="px-6 py-4 text-center text-gray-500">Lade NAC-Clienten...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 mt-8">
+            <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <div>
+                    &copy; 2025 NetzDefender AI Security Suite. Alle Rechte vorbehalten.
+                </div>
+                <div class="mt-2 md:mt-0">
+                    <span class="inline-flex items-center">
+                        <span class="h-2 w-2 rounded-full bg-green-500 mr-1"></span>
+                        Systemstatus: <span class="font-medium text-green-600 ml-1">Betriebsbereit</span>
+                    </span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Modale Dialoge -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <!-- VLAN Modal -->
+        <div id="vlan-modal" class="modal hidden">
+            <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-auto mt-20">
+                <div class="px-6 py-4 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-800" id="vlan-modal-title">Neues VLAN hinzufügen</h3>
+                </div>
+                <div class="p-6">
+                    <form id="vlan-form">
+                        <input type="hidden" id="vlan-id">
+                        <div class="mb-4">
+                            <label for="vlan-name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                            <input type="text" id="vlan-name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="vlan-id-input" class="block text-sm font-medium text-gray-700 mb-1">VLAN ID</label>
+                                <input type="number" id="vlan-id-input" min="1" max="4094" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" required>
+                            </div>
+                            <div>
+                                <label for="vlan-status" class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                                <select id="vlan-status" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                    <option value="active">Aktiv</option>
+                                    <option value="inactive">Inaktiv</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label for="vlan-description" class="block text-sm font-medium text-gray-700 mb-1">Beschreibung</label>
+                            <textarea id="vlan-description" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label for="vlan-ip-range" class="block text-sm font-medium text-gray-700 mb-1">IP-Bereich (z.B. 192.168.1.0/24)</label>
+                            <input type="text" id="vlan-ip-range" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label for="vlan-gateway" class="block text-sm font-medium text-gray-700 mb-1">Gateway</label>
+                                <input type="text" id="vlan-gateway" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </div>
+                            <div>
+                                <label for="vlan-subnet" class="block text-sm font-medium text-gray-700 mb-1">Subnetzmaske</label>
+                                <input type="text" id="vlan-subnet" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500" value="255.255.255.0">
+                            </div>
+                        </div>
+                        <div class="flex justify-end space-x-3">
+                            <button type="button" id="cancel-vlan" class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                Abbrechen
+                            </button>
+                            <button type="submit" class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                Speichern
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="/static/js/network-dashboard.js"></script>
+</body>
+</html>

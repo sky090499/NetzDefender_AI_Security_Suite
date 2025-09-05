@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetzDefender AI - Netzwerk Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        // Globale Variablen für die Diagramme
+        let trafficChart, connectionsChart;
+        let trafficData = {
+            labels: [],
+            sent: [],
+            received: []
+        };
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialisiere Diagramme
+            initCharts();
+            
+            // Erste Daten laden
+            updateDashboard();
+            
+            // Alle 5 Sekunden aktualisieren
+            setInterval(updateDashboard, 5000);
+        });
+        
+        function initCharts() {
+            // Traffic-Diagramm
+            const trafficCtx = document.getElementById('trafficChart').getContext('2d');
+            trafficChart = new Chart(trafficCtx, {
+                type: 'line',
+                data: {
+                    labels: trafficData.labels,
+                    datasets: [
+                        {
+                            label: 'Gesendet (KB/s)',
+                            data: trafficData.sent,
+                            borderColor: 'rgb(99, 102, 241)',
+                            backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: 'Empfangen (KB/s)',
+                            data: trafficData.received,
+                            borderColor: 'rgb(236, 72, 153)',
+                            backgroundColor: 'rgba(236, 72, 153, 0.1)',
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Netzwerkverkehr in KB/s'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'KB/s'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Verbindungsdiagramm
+            const connectionsCtx = document.getElementById('connectionsChart').getContext('2d');
+            connectionsChart = new Chart(connectionsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['TCP', 'UDP', 'Andere'],
+                    datasets: [{
+                        data: [0, 0, 0],
+                        backgroundColor: [
+                            'rgb(99, 102, 241)',
+                            'rgb(236, 72, 153)',
+                            'rgb(156, 163, 175)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Aktive Verbindungen nach Typ'
+                        }
+                    }
+                }
+            });
+        }
+        
+        function updateDashboard() {
+            updateNetworkStats();
+            updateServerStatus();
+            updateEvents();
+            updateLastUpdated();
+        }
+        
+        function updateNetworkStats() {
+            fetch('/api/network/stats')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'ok') {
+                        updateTrafficChart(data.stats);
+                        updateConnectionsChart(data.stats);
+                        updateInterfaces(data.stats.interfaces);
+                    }
+                });
+        }
+        
+        function updateTrafficChart(stats) {
+            const now = new Date().toLocaleTimeString();
+            
+            // Füge neue Datenpunkte hinzu (max. 10 anzeigen)
+            if (trafficData.labels.length >= 10) {
+                trafficData.labels.shift();
+                trafficData.sent.shift();
+                trafficData.received.shift();
+            }
+            
+            trafficData.labels.push(now);
+            
+            // Berechne die Gesamtbandbreite aller Schnittstellen
+            let totalSent = 0;
+            let totalRecv = 0;
+            
+            Object.values(stats.bandwidth || {}).forEach(iface => {
+                totalSent += iface.bytes_sent_per_sec || 0;
+                totalRecv += iface.bytes_recv_per_sec || 0;
+            });
+            
+            // Konvertiere Bytes in KB/s
+            trafficData.sent.push(Math.round((totalSent / 1024) * 100) / 100);
+            trafficData.received.push(Math.round((totalRecv / 1024) * 100) / 100);
+            
+            // Aktualisiere das Diagramm
+            trafficChart.data.labels = trafficData.labels;
+            trafficChart.data.datasets[0].data = trafficData.sent;
+            trafficChart.data.datasets[1].data = trafficData.received;
+            trafficChart.update();
+            
+            // Aktualisiere die Bandbreiten-Übersicht
+            document.getElementById('total-sent').textContent = formatBytes(totalSent) + '/s';
+            document.getElementById('total-recv').textContent = formatBytes(totalRecv) + '/s';
+        }
+        
+        function updateConnectionsChart(stats) {
+            const connections = stats.connections || [];
+            const tcpCount = connections.filter(c => c.type === 'TCP').length;
+            const udpCount = connections.filter(c => c.type === 'UDP').length;
+            const otherCount = connections.length - tcpCount - udpCount;
+            
+            connectionsChart.data.datasets[0].data = [tcpCount, udpCount, otherCount];
+            connectionsChart.update();
+            
+            // Aktualisiere die Verbindungszähler
+            document.getElementById('total-connections').textContent = connections.length;
+            document.getElementById('tcp-connections').textContent = tcpCount;
+            document.getElementById('udp-connections').textContent = udpCount;
+        }
+        
+        function updateInterfaces(interfaces) {
+            const container = document.getElementById('interfaces-container');
+            container.innerHTML = '';
+            
+            Object.entries(interfaces || {}).forEach(([name, iface]) => {
+                const statusClass = iface.is_up ? 'text-green-600' : 'text-red-600';
+                const statusText = iface.is_up ? 'Aktiv' : 'Inaktiv';
+                
+                const ifaceElement = document.createElement('div');
+                ifaceElement.className = 'p-4 border-b border-gray-200';
+                ifaceElement.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="font-medium text-gray-900">${name}</h3>
+                            <p class="text-sm text-gray-500">
+                                ${iface.addresses.map(addr => addr.address).filter(Boolean).join(', ') || 'Keine IP-Adresse'}
+                            </p>
+                        </div>
+                        <span class="px-2 py-1 text-xs rounded-full ${statusClass} bg-${iface.is_up ? 'green' : 'red'}-100">
+                            ${statusText}
+                        </span>
+                    </div>
+                `;
+                container.appendChild(ifaceElement);
+            });
+        }
+        
+        function updateServerStatus() {
+            fetch('/api/status')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('server-count').textContent = data.servers || 0;
+                    document.getElementById('network-interfaces').textContent = 
+                        data.network.interfaces_count || 0;
+                });
+        }
+        
+        function updateEvents() {
+            fetch('/api/events?limit=5')
+                .then(response => response.json())
+                .then(data => {
+                    const eventsList = document.getElementById('events-list');
+                    eventsList.innerHTML = '';
+                    
+                    data.events.forEach(event => {
+                        const eventElement = document.createElement('div');
+                        eventElement.className = `p-3 border-b ${event.level === 'ERROR' ? 'bg-red-50' : 'bg-white'} hover:bg-gray-50`;
+                        
+                        const icon = event.level === 'ERROR' ? 'exclamation-circle' : 
+                                    event.level === 'WARNING' ? 'exclamation-triangle' : 'info-circle';
+                        const iconColor = event.level === 'ERROR' ? 'text-red-500' : 
+                                        event.level === 'WARNING' ? 'text-yellow-500' : 'text-blue-500';
+                        
+                        eventElement.innerHTML = `
+                            <div class="flex items-start">
+                                <i class="fas fa-${icon} mt-1 mr-2 ${iconColor}"></i>
+                                <div class="flex-1">
+                                    <div class="flex justify-between">
+                                        <span class="font-medium">${event.message}</span>
+                                        <span class="text-xs text-gray-500 whitespace-nowrap ml-2">
+                                            ${formatTimestamp(event.timestamp)}
+                                        </span>
+                                    </div>
+                                    ${event.source ? `
+                                        <div class="text-xs text-gray-500 mt-1">
+                                            Quelle: ${event.source}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `;
+                        eventsList.appendChild(eventElement);
+                    });
+                });
+        }
+        
+        function updateLastUpdated() {
+            const now = new Date();
+            document.getElementById('last-updated').textContent = 
+                `Letzte Aktualisierung: ${now.toLocaleTimeString()}`;
+        }
+        
+        // Hilfsfunktionen
+        function formatBytes(bytes, decimals = 2) {
+            if (bytes === 0) return '0 Bytes';
+            
+            const k = 1024;
+            const dm = decimals < 0 ? 0 : decimals;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+            
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+        }
+        
+        function formatTimestamp(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            
+            if (diffMins < 1) return 'Gerade eben';
+            if (diffMins < 60) return `Vor ${diffMins} Min`;
+            
+            const diffHours = Math.floor(diffMins / 60);
+            if (diffHours < 24) return `Vor ${diffHours} Std`;
+            
+            return date.toLocaleString();
+        }
+    </script>
+    <style>
+        .dashboard-card {
+            transition: all 0.3s ease;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-indigo-600 text-white shadow-md">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <div class="flex items-center">
+                    <i class="fas fa-network-wired text-2xl mr-3"></i>
+                    <h1 class="text-2xl font-bold">NetzDefender AI - Netzwerk-Dashboard</h1>
+                </div>
+                <div class="text-sm bg-indigo-700 px-3 py-1 rounded-full">
+                    <i class="fas fa-sync-alt mr-1"></i>
+                    <span id="last-updated">Lädt...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hauptinhalt -->
+        <main class="flex-1 container mx-auto px-4 py-6">
+            <!-- Übersichts-Karten -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Server-Status -->
+                <div class="dashboard-card bg-white rounded-lg shadow p-6 hover:shadow-md">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-indigo-100 text-indigo-600 mr-4">
+                            <i class="fas fa-server text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Server</p>
+                            <h3 class="text-2xl font-bold text-gray-800" id="server-count">0</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Netzwerk-Schnittstellen -->
+                <div class="dashboard-card bg-white rounded-lg shadow p-6 hover:shadow-md">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-green-100 text-green-600 mr-4">
+                            <i class="fas fa-network-wired text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Netzwerk-Schnittstellen</p>
+                            <h3 class="text-2xl font-bold text-gray-800" id="network-interfaces">0</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Aktive Verbindungen -->
+                <div class="dashboard-card bg-white rounded-lg shadow p-6 hover:shadow-md">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
+                            <i class="fas fa-plug text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Aktive Verbindungen</p>
+                            <h3 class="text-2xl font-bold text-gray-800" id="total-connections">0</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bandbreite -->
+                <div class="dashboard-card bg-white rounded-lg shadow p-6 hover:shadow-md">
+                    <div class="flex items-center">
+                        <div class="p-3 rounded-full bg-purple-100 text-purple-600 mr-4">
+                            <i class="fas fa-tachometer-alt text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Bandbreite</p>
+                            <div class="flex justify-between">
+                                <div>
+                                    <span class="text-xs text-gray-500">Gesendet:</span>
+                                    <div class="text-sm font-medium text-indigo-600" id="total-sent">0 B/s</div>
+                                </div>
+                                <div class="ml-4">
+                                    <span class="text-xs text-gray-500">Empfangen:</span>
+                                    <div class="text-sm font-medium text-pink-600" id="total-recv">0 B/s</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Netzwerk-Diagramme -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Traffic-Diagramm -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Netzwerkverkehr</h2>
+                    <div class="h-64">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Verbindungsdiagramm -->
+                <div class="bg-white rounded-lg shadow p-6">
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">Verbindungen nach Typ</h2>
+                    <div class="h-64 flex items-center justify-center">
+                        <canvas id="connectionsChart" class="max-w-xs"></canvas>
+                    </div>
+                    <div class="mt-4 text-center text-sm text-gray-600">
+                        <span class="inline-block mr-4">
+                            <i class="fas fa-circle text-indigo-500 mr-1"></i> 
+                            TCP: <span id="tcp-connections">0</span>
+                        </span>
+                        <span class="inline-block mr-4">
+                            <i class="fas fa-circle text-pink-500 mr-1"></i> 
+                            UDP: <span id="udp-connections">0</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Netzwerk-Schnittstellen und Ereignisse -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Netzwerk-Schnittstellen -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-200">
+                            <h2 class="text-lg font-semibold text-gray-800">Netzwerk-Schnittstellen</h2>
+                        </div>
+                        <div id="interfaces-container" class="divide-y divide-gray-200">
+                            <!-- Wird per JavaScript befüllt -->
+                            <div class="p-4 text-center text-gray-500">
+                                Lade Schnittstellen...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Letzte Ereignisse -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                            <h2 class="text-lg font-semibold text-gray-800">Letzte Ereignisse</h2>
+                            <span class="text-sm text-indigo-600 hover:text-indigo-800 cursor-pointer">
+                                Alle anzeigen
+                            </span>
+                        </div>
+                        <div id="events-list" class="divide-y divide-gray-200">
+                            <!-- Wird per JavaScript befüllt -->
+                            <div class="p-4 text-center text-gray-500">
+                                Lade Ereignisse...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 mt-8">
+            <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <div>
+                    &copy; 2025 NetzDefender AI Security Suite. Alle Rechte vorbehalten.
+                </div>
+                <div class="mt-2 md:mt-0">
+                    <span class="inline-flex items-center">
+                        <span class="h-2 w-2 rounded-full bg-green-500 mr-1"></span>
+                        Systemstatus: <span class="font-medium text-green-600 ml-1">Betriebsbereit</span>
+                    </span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>

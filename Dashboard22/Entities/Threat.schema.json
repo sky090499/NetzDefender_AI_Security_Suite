@@ -1,0 +1,42 @@
+{
+  "name": "Threat",
+  "type": "object",
+  "properties": {
+    "source": {
+      "type": "string",
+      "description": "Quell-IP/Port"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "Portscan",
+        "DDOS",
+        "Malware",
+        "Brute Force",
+        "SQL Injection"
+      ]
+    },
+    "risk_level": {
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "action_taken": {
+      "type": "string",
+      "enum": [
+        "Blocked",
+        "Observed",
+        "Ignored",
+        "Pending"
+      ]
+    }
+  },
+  "required": [
+    "source",
+    "type",
+    "risk_level"
+   ]
+}

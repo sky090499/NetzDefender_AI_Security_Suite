@@ -1,0 +1,7 @@
+[2025-08-24 08:34:31] [INFO] [ALERT] Alert-System gestartet
+[2025-08-24 08:34:31] [INFO] 🌐 API-Server gestartet auf 0.0.0.0:5000
+[2025-08-24 08:34:31] [INFO] Kritischer Systemfehler: AlertSystem.send_alert() got an unexpected keyword argument 'alert_type'
+[2025-08-24 08:34:31] [WARNING] [NETWORK] Überwachung ist nicht aktiv
+[2025-08-24 08:34:32] [INFO] [ALERT] Alert-System gestoppt
+[2025-08-24 08:34:32] [INFO] 🌐 API-Server gestoppt
+[2025-08-24 08:34:32] [INFO] System ordnungsgemäß heruntergefahren

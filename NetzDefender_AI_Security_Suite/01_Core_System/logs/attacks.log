@@ -1,0 +1,6 @@
+[2025-08-24 04:02:05] 192.168.1.100 | SQL Injection | SELECT * FROM users
+[2025-08-24 04:02:05] 10.0.0.15 | XSS | <script>alert('XSS')</script>
+[2025-08-24 04:02:05] 172.16.0.5 | Brute Force | Failed login attempts: 15
+[2025-08-24 04:04:47] 192.168.1.100 | SQL Injection | SELECT * FROM users
+[2025-08-24 04:04:47] 10.0.0.15 | XSS | <script>alert('XSS')</script>
+[2025-08-24 04:04:47] 172.16.0.5 | Brute Force | Failed login attempts: 15
